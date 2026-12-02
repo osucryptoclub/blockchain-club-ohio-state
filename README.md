@@ -63,13 +63,15 @@ Open <http://localhost:3000>.
 
 ## Deploy
 
-The site deploys to [Vercel](https://vercel.com/) with no extra configuration.
+GitHub Actions publishes the static site to GitHub Pages whenever a commit is pushed to `main`.
 
-1. In Vercel, choose **Add New > Project** and import `osucryptoclub/blockchain-club-ohio-state`. If the repository isn't listed, an organization owner needs to install or approve the Vercel GitHub app.
-2. Keep the detected settings and deploy. No environment variables are required.
-3. After that, every push to `main` deploys to production and every pull request gets a preview.
+1. In the repository settings, open **Pages** and set the source to **GitHub Actions**.
+2. Push or merge a commit to `main`. The **Deploy to GitHub Pages** workflow builds and publishes the site.
+3. Visit <https://osucryptoclub.github.io/blockchain-club-ohio-state/>.
 
-For a custom domain, add it under **Settings > Domains**. If canonical links still show the Vercel address, set `NEXT_PUBLIC_SITE_URL` to the full origin and redeploy. `.env.example` lists every variable.
+GitHub Pages is static hosting, so event status is refreshed when the site is redeployed. Vercel deployments retain the existing hourly event refresh.
+
+Run `npm run build:pages` to build the same static export locally.
 
 ## Project structure
 
