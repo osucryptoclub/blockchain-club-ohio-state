@@ -8,3 +8,5 @@ export const siteUrl = (() => {
   }
   return "http://localhost:3000";
 })();
+
+export const withBasePath = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;

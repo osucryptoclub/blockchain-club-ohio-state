@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import logo from "@/assets/club-logo.png";
+import { withBasePath } from "@/lib/url";
 
 /** The club's logo: the block O with a bitcoin. Transparent background. */
 export function Seal({ className = "", sizes, eager = false }: { className?: string; sizes: string; eager?: boolean }) {
@@ -17,8 +18,7 @@ export function Seal({ className = "", sizes, eager = false }: { className?: str
  */
 export function LogoLink({ children }: { children: ReactNode }) {
   return (
-    // eslint-disable-next-line @next/next/no-html-link-for-pages
-    <a href="/?intro" className="block w-fit">
+    <a href={withBasePath("/?intro")} className="block w-fit">
       {children}
     </a>
   );

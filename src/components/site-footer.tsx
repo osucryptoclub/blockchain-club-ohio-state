@@ -3,6 +3,7 @@ import { ChannelLink } from "@/components/channel-link";
 import { LiquidMetal } from "@/components/liquid-metal";
 import { LogoLink, Seal } from "@/components/logo";
 import { disclaimer, navigation, secondaryNavigation, site } from "@/content/site";
+import { withBasePath } from "@/lib/url";
 
 export function SiteFooter() {
   return (
@@ -58,8 +59,7 @@ export function SiteFooter() {
           <p className="max-w-[90ch] text-sm text-gray-400">{disclaimer}</p>
           {/* A full load, because the choice to play is made before first paint. */}
           <p className="mt-4 text-sm motion-reduce:hidden">
-            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-            <a href="/?intro" className="link text-gray-400 hover:text-white">
+            <a href={withBasePath("/?intro")} className="link text-gray-400 hover:text-white">
               Replay the introduction
             </a>
           </p>
