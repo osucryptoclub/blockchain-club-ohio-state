@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Action } from "@/components/action";
+import { CohortBadge } from "@/components/cohort-logo";
 import { InterestForm } from "@/components/interest-form";
 import { PageHero } from "@/components/page-hero";
 import { Rows, Split } from "@/components/section";
 import { site } from "@/content/site";
+import { trackNamed } from "@/content/tracks";
 import { orderedCohorts } from "@/lib/roster";
 
 export const metadata: Metadata = {
@@ -23,7 +25,17 @@ const format = [
 export default function Cohorts() {
   return (
     <>
-      <PageHero title="Find your people." action={<Action href="#interest">Join a cohort</Action>}>
+      <PageHero
+        title="Find your people."
+        action={
+          <>
+            <Action href="#interest">Join a cohort</Action>
+            <Action href="/find-your-cohort" variant="outline">
+              Take the cohort quiz
+            </Action>
+          </>
+        }
+      >
         Cohorts are small groups of members who go deeper together. Pick the one that excites you, or try
         more than one. No experience needed.
       </PageHero>
@@ -32,14 +44,17 @@ export default function Cohorts() {
         <div className="shell">
           <h2 className="rise wide mb-12 text-heading lg:mb-16">Our four cohorts</h2>
           <ul className="rule grid border-t border-l md:grid-cols-2">
-            {orderedCohorts.map((c) => (
+            {orderedCohorts.map((c) => {
+              const track = trackNamed(c.name);
+              return (
               <li key={c.slug} className="rule border-r border-b">
                 <Link
                   href={`/cohorts/${c.slug}`}
                   className="group flex h-full flex-col gap-10 p-6 transition-colors hover:bg-white/5 lg:p-10"
                 >
                   <span className="flex items-start justify-between gap-6">
-                    <span>
+                    {track && <CohortBadge slug={track.slug} className="size-16 shrink-0" />}
+                    <span className="mr-auto">
                       <span className="widen block text-[clamp(2rem,4vw,3.25rem)] leading-none">{c.name}</span>
                       {c.isNew && (
                         <span className="mt-4 inline-flex items-center gap-2 bg-scarlet px-2.5 py-1 text-sm font-semibold text-white">
@@ -58,7 +73,8 @@ export default function Cohorts() {
                   </span>
                 </Link>
               </li>
-            ))}
+              );
+            })}
           </ul>
         </div>
       </section>

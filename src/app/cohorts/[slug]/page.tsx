@@ -2,12 +2,17 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Action, TextLink } from "@/components/action";
+import { CohortGlyph } from "@/components/cohort-glyph";
+import { CohortBadge } from "@/components/cohort-logo";
 import { Mark } from "@/components/logo";
+import { MonumentViewer } from "@/components/world/monument-viewer";
 import { PageHero } from "@/components/page-hero";
 import { PeopleGrid, PersonCard } from "@/components/person-card";
 import { Band, Cells, Closing, Split } from "@/components/section";
 import { cohorts, type Highlight } from "@/content/cohorts";
+import { getLab } from "@/content/labs";
 import { site } from "@/content/site";
+import { trackNamed } from "@/content/tracks";
 import { cohortMembers, cohortRole, getCohort, orderedCohorts } from "@/lib/roster";
 
 export function generateStaticParams() {
@@ -53,6 +58,8 @@ export default async function CohortPage({ params }: PageProps<"/cohorts/[slug]"
   const cohort = getCohort((await params).slug);
   if (!cohort) notFound();
 
+  const track = trackNamed(cohort.name);
+  const lab = track && getLab(track.slug);
   const members = cohortMembers(cohort.slug);
   const others = orderedCohorts.filter((c) => c.slug !== cohort.slug);
 
@@ -61,6 +68,18 @@ export default async function CohortPage({ params }: PageProps<"/cohorts/[slug]"
       <PageHero title={`${cohort.name}.`} action={<Action href="/cohorts#interest">Join {cohort.name}</Action>}>
         {cohort.isNew ? `New this year. ${cohort.summary.replace(/^Our newest cohort\. /, "")}` : cohort.summary}
       </PageHero>
+
+      {track && (
+        <section aria-label="Logo" className="rule relative border-t bg-black">
+          <MonumentViewer slug={track.slug} className="h-[min(60svh,36rem)] w-full">
+            <CohortGlyph slug={track.slug} className="h-4/5" />
+          </MonumentViewer>
+          <div className="shell pointer-events-none absolute inset-x-0 bottom-8 flex max-w-none items-center gap-5">
+            <CohortBadge slug={track.slug} className="size-20" />
+            <p className="max-w-[34ch] text-lead font-semibold">{track.focus}</p>
+          </div>
+        </section>
+      )}
 
       <Split title="What we do">
         <div className="grid max-w-[62ch] gap-6">
@@ -78,6 +97,13 @@ export default async function CohortPage({ params }: PageProps<"/cohorts/[slug]"
             </li>
           ))}
         </ul>
+        {lab && (
+          <div className="mt-12 border border-white/30 p-6 lg:p-8">
+            <h3 className="wide text-cell">{lab.title}</h3>
+            <p className="muted mt-3 mb-5 max-w-[52ch]">{lab.hook}</p>
+            <TextLink href={`/labs/${lab.slug}`}>Try the lab</TextLink>
+          </div>
+        )}
       </Split>
 
       {cohort.teams && cohort.teams.length > 0 && (

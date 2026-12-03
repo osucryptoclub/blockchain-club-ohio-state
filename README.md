@@ -16,6 +16,7 @@ You don't need to touch the layout to keep the site current. Everything officers
 | Projects, research, and hackathon work | `src/content/projects.ts` |
 | People: exec board, cohort members, photos, LinkedIn | `src/content/people.ts` |
 | Cohorts: what they do, what they have done, next semester | `src/content/cohorts.ts` |
+| The four tracks, with a logo, diagram, and lab each | `src/content/tracks.ts` |
 | Sponsors and partnership options | `src/content/sponsors.ts` |
 | The areas on What We Do | `src/content/areas.ts` (each has a diagram in `src/components/area-glyph.tsx`) |
 | Why people join and how they contribute | `src/content/community.ts` |
@@ -60,13 +61,15 @@ Open <http://localhost:3000>.
 
 ## Deploy
 
-The site deploys to [Vercel](https://vercel.com/) with no extra configuration.
+GitHub Actions publishes the static site to GitHub Pages whenever a commit is pushed to `main`.
 
-1. In Vercel, choose **Add New > Project** and import `osucryptoclub/blockchain-club-ohio-state`. If the repository isn't listed, an organization owner needs to install or approve the Vercel GitHub app.
-2. Keep the detected settings and deploy. No environment variables are required.
-3. After that, every push to `main` deploys to production and every pull request gets a preview.
+1. In the repository settings, open **Pages** and set the source to **GitHub Actions**.
+2. Push or merge a commit to `main`. The **Deploy to GitHub Pages** workflow builds and publishes the site.
+3. Visit <https://osucryptoclub.github.io/blockchain-club-ohio-state/>.
 
-For a custom domain, add it under **Settings > Domains**. If canonical links still show the Vercel address, set `NEXT_PUBLIC_SITE_URL` to the full origin and redeploy. `.env.example` lists every variable.
+GitHub Pages is static hosting, so event status is refreshed when the site is redeployed. Vercel deployments retain the existing hourly event refresh.
+
+Run `npm run build:pages` to build the same static export locally.
 
 ## Project structure
 
@@ -82,7 +85,14 @@ tests/          Tests for src/lib
 Two parts are worth knowing before you change them:
 
 - **The Oval network** (`src/lib/oval.ts`, `src/lib/scene.ts`, `src/components/oval-scene.tsx`) is the club's signature graphic: the crossing paths of the Oval as a lit 3D scene with a block at every crossing. Its shape is inspired by the Oval and is not a map of it. Clicking a block runs a shortest-path broadcast to every other block. It measures the hero copy and places itself clear of it.
-- **The introduction** (`src/components/intro/`) plays once per session on the home page. `intro-script.tsx` decides before first paint, `timeline.ts` holds the GSAP timing, and `stage.ts` draws everything in one WebGL canvas. It is skipped for reduced motion, data saving, and browsers without WebGL 2. Open `/?intro` to replay it.
+- **The journey** (`src/lib/world.ts`, `src/components/world/`) opens the home page: one WebGL scene whose camera follows the scroll past a monument for each track. `KEYS` in `world.ts` is the camera path. Without WebGL 2, or under reduced motion, it is one still screen and the tracks are listed as cards.
+- **Labs** (`src/lib/labs.ts`, `src/components/labs/`, text in `src/content/labs.ts`) are four interactive experiments. All of their logic is tested.
+- **The cohort finder** (`src/content/quiz.ts`, `src/lib/quiz.ts`) is six questions and a share card.
+- **Social previews** are drawn by `src/lib/social.tsx` from each page's `opengraph-image.tsx`.
+- **Cohort logos** (`src/lib/cohort-marks.ts`) are one family cut from the isometric block. SVG and PNG files for print and social are in `public/brand/cohorts/`, for dark and light grounds.
+- **Photo flight** (`src/components/photo-flight.tsx`) moves a camera through club photos as the page scrolls, using CSS only. It is set in columns under reduced motion and in browsers without scroll-driven animation.
+- **Liquid metal** (`src/components/liquid-metal.tsx`) is one small shader used behind closing sections and inside the footer wordmark.
+- **The introduction** (`src/components/intro/`) plays on the first home page visit of a session and every time the logo is clicked. `intro-script.tsx` decides before first paint, `timeline.ts` holds the GSAP timing, and `stage.ts` draws everything in one WebGL canvas. It is skipped for reduced motion, data saving, and browsers without WebGL 2. Open `/?intro` to replay it.
 - **The chain demo** (`src/lib/chain.ts`, `src/components/chain-demo.tsx`) hashes three blocks with SHA-256 in the browser.
 
 ## Brand

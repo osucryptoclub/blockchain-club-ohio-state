@@ -26,6 +26,8 @@ export type Person = {
   id: string;
   name: string;
   major?: string;
+  /** One or two sentences, shown on leadership cards. */
+  bio?: string;
   photo?: string;
   /** An executive board role. Omit for members who hold none. */
   team?: { role: string };
@@ -35,11 +37,37 @@ export type Person = {
   links?: { label: string; url: string }[];
 };
 
-// Full names, photos, and LinkedIn links still to collect for the exec board.
 export const people: Person[] = [
-  { id: "jack", name: "Jack", team: { role: "President" } },
-  { id: "coop", name: "Coop", team: { role: "Vice President" } },
-  { id: "emilio", name: "Emilio", team: { role: "Vice President" } },
+  {
+    // Spelling and role match Ohio State's student organization directory. The
+    // club confirmed every officer's college, photo, and LinkedIn. November 2026.
+    id: "jack-korinek",
+    name: "Jack Korinek",
+    major: "Fisher College of Business, Ohio State",
+    bio: "Sets the club’s direction and speaks for it on campus and beyond.",
+    photo: "/team/jack-korinek.webp",
+    team: { role: "President" },
+    links: [{ label: "LinkedIn", url: "https://www.linkedin.com/in/jack-korinek/" }],
+  },
+  {
+    id: "cooper-shalin",
+    name: "Cooper Shalin",
+    major: "Fisher College of Business, Ohio State",
+    bio: "Helps run the club and keeps its four cohorts moving.",
+    photo: "/team/cooper-shalin.webp",
+    team: { role: "Vice President" },
+    links: [{ label: "LinkedIn", url: "https://www.linkedin.com/in/cooper-shalin-294a26325/" }],
+  },
+  {
+    id: "emilio-laracuente",
+    name: "Emilio Laracuente",
+    major: "Fisher College of Business, Ohio State",
+    bio: "Helps run the club and keeps its four cohorts moving.",
+    photo: "/team/emilio-laracuente.webp",
+    team: { role: "Vice President" },
+    links: [{ label: "LinkedIn", url: "https://www.linkedin.com/in/emiliolaracuente/" }],
+  },
+  // Full names, photos, and LinkedIn links still to collect for the rest of the exec board.
   { id: "aidan-kelly", name: "Aidan Kelly", team: { role: "VP of Strategy" } },
   { id: "joey-hudak", name: "Joey Hudak", team: { role: "VP of Strategy" } },
   { id: "ryan-hall", name: "Ryan Hall", team: { role: "Treasurer" } },

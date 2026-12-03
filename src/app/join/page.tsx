@@ -22,6 +22,9 @@ export default function Join() {
             <Action href="/cohorts#interest" variant="outline">
               Apply to a cohort
             </Action>
+            <Action href="/find-your-cohort" variant="outline">
+              Find your cohort
+            </Action>
           </>
         }
       >

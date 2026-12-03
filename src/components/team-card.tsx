@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Person } from "@/content/people";
+import { withBasePath } from "@/lib/url";
 
 const initials = (name: string) =>
   name
@@ -38,7 +39,7 @@ export function TeamCard({ person, role, compact = false }: { person: Person; ro
       <div className="relative aspect-square overflow-hidden border-b border-white/10 bg-coal">
         {person.photo ? (
           <Image
-            src={person.photo}
+            src={withBasePath(person.photo)}
             alt=""
             fill
             sizes={compact ? "(min-width: 80rem) 11rem, (min-width: 40rem) 30vw, 33vw" : "(min-width: 64rem) 15rem, (min-width: 40rem) 30vw, 50vw"}

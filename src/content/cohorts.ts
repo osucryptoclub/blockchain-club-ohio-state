@@ -90,25 +90,6 @@ export const cohorts: Cohort[] = [
     ],
   },
   {
-    slug: "research",
-    name: "Research",
-    term: "Fall 2026",
-    status: "active",
-    summary:
-      "Research members dig into how protocols and crypto markets really work, then write up what they find so everyone in the club can learn from it.",
-    intro: [
-      "Research is for members who like to ask why. We read whitepapers and papers together, look at what is happening on-chain, and turn it into write-ups and talks the rest of the club can use.",
-      "Every write-up is reviewed by other members before it goes out, so you get honest feedback and get better at explaining hard ideas simply.",
-    ],
-    focus: ["Protocol deep dives", "Paper reading", "On-chain data", "Writing and presenting"],
-    ahead: [
-      { title: "Published reports", text: "Member write-ups on protocols and trends, posted for the club and the public." },
-      { title: "Paper club", text: "A regular, relaxed session reading one paper together and talking it through." },
-      { title: "Presentations", text: "Research members sharing their findings at general body meetings." },
-      { title: "Conferences", text: "Bringing our work to student blockchain conferences and research events." },
-    ],
-  },
-  {
     slug: "investment",
     name: "Investment",
     term: "Fall 2026",
@@ -125,6 +106,25 @@ export const cohorts: Cohort[] = [
       { title: "Market updates", text: "Short, regular recaps of what moved in crypto markets and why." },
       { title: "Guest investors", text: "Conversations with people who work in funds, trading, and venture." },
       { title: "Competitions", text: "Entering student investment and case competitions as a team." },
+    ],
+  },
+  {
+    slug: "research",
+    name: "Research",
+    term: "Fall 2026",
+    status: "active",
+    summary:
+      "Research members dig into how protocols and crypto markets really work, then write up what they find so everyone in the club can learn from it.",
+    intro: [
+      "Research is for members who like to ask why. We read whitepapers and papers together, look at what is happening on-chain, and turn it into write-ups and talks the rest of the club can use.",
+      "Every write-up is reviewed by other members before it goes out, so you get honest feedback and get better at explaining hard ideas simply.",
+    ],
+    focus: ["Protocol deep dives", "Paper reading", "On-chain data", "Writing and presenting"],
+    ahead: [
+      { title: "Published reports", text: "Member write-ups on protocols and trends, posted for the club and the public." },
+      { title: "Paper club", text: "A regular, relaxed session reading one paper together and talking it through." },
+      { title: "Presentations", text: "Research members sharing their findings at general body meetings." },
+      { title: "Conferences", text: "Bringing our work to student blockchain conferences and research events." },
     ],
   },
   {

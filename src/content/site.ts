@@ -96,6 +96,8 @@ export const navigation: { href: string; label: string; menu?: "cohorts" }[] = [
 /** Pages linked from the footer but not the main menu. */
 export const secondaryNavigation = [
   { href: "/general-body/events", label: "Event Photos" },
+  { href: "/find-your-cohort", label: "Find Your Cohort" },
+  { href: "/labs", label: "Labs" },
   { href: "/projects", label: "Projects" },
   { href: "/events", label: "Events" },
   { href: "/what-we-do", label: "What We Do" },

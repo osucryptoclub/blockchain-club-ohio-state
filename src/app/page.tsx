@@ -5,15 +5,17 @@ import type { CSSProperties } from "react";
 import { Action, TextLink } from "@/components/action";
 import { ChannelList } from "@/components/channel-list";
 import { EventKinds, EventList } from "@/components/event-list";
-import { OvalScene } from "@/components/oval-scene";
+import { CohortBadge } from "@/components/cohort-logo";
 import { OvalStatic } from "@/components/oval-static";
-import { PhotoWall } from "@/components/photo-wall";
+import { PhotoFlight } from "@/components/photo-flight";
+import { OvalWorld } from "@/components/world/oval-world";
 import { ScrollWords } from "@/components/scroll-words";
 import { Cells } from "@/components/section";
 import { SponsorGrid } from "@/components/sponsor-grid";
 import { TeamCard } from "@/components/team-card";
 import { site } from "@/content/site";
 import { sponsors } from "@/content/sponsors";
+import { trackNamed, trackNumber, tracks } from "@/content/tracks";
 import { execBoard, orderedCohorts } from "@/lib/roster";
 import { getEvents } from "@/lib/events";
 
@@ -38,44 +40,70 @@ export default async function Home() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-black text-white">
-        <div className="shell pointer-events-none relative z-10 flex flex-col pt-10 lg:min-h-[min(60rem,calc(100svh-4.5rem))] lg:pt-10 lg:pb-24">
-          <p className="enter flex items-center gap-3 font-semibold tracking-tight lg:text-subhead">
-            <span aria-hidden="true" className="size-3 shrink-0 bg-scarlet" />
-            {site.name}
-          </p>
-          <h1 className="wide mt-6 text-hero md:text-hero-wide lg:mt-8">
-            {headline.map((line, i) => (
-              <span key={line} className="hero-line block md:whitespace-nowrap" style={delay(80 + i * 110)}>
-                {line}
-              </span>
-            ))}
-          </h1>
-          <div
-            data-hero-copy
-            className="pointer-events-auto mt-8 max-w-[34rem] lg:mt-auto lg:w-fit lg:max-w-[29rem] lg:pt-8"
-          >
-            <p className="enter text-lead" style={delay(480)}>
-              {site.description}
+      <OvalWorld
+        hero={
+          <>
+            <p className="enter flex items-center gap-3 font-semibold tracking-tight lg:text-subhead">
+              <span aria-hidden="true" className="size-3 shrink-0 bg-scarlet" />
+              {site.name}
             </p>
-            <div className="enter mt-8 flex flex-wrap gap-3" style={delay(600)}>
+            <h1 className="wide mt-6 text-hero md:text-hero-wide lg:mt-8">
+              {headline.map((line, i) => (
+                <span key={line} className="hero-line metal block md:whitespace-nowrap" style={delay(80 + i * 110)}>
+                  {line}
+                </span>
+              ))}
+            </h1>
+            <div className="mt-8 max-w-[34rem] lg:mt-auto lg:max-w-[29rem]">
+              <p className="enter text-lead" style={delay(480)}>
+                {site.description}
+              </p>
+              <div className="enter mt-8 flex flex-wrap gap-3" style={delay(600)}>
+                <Action href="/general-body">Join the Community</Action>
+                <Action href="#get-involved" variant="outline">
+                  Ways to get involved
+                </Action>
+              </div>
+            </div>
+          </>
+        }
+        chapters={tracks.map(({ slug, name, focus, keywords }, i) => (
+          <div key={slug}>
+            <p className="flex items-center gap-4 font-semibold">
+              <CohortBadge slug={slug} className="size-14 lg:size-16" />
+              Cohort {trackNumber(i)}
+            </p>
+            <h2 className="metal wide mt-5 text-[clamp(2.5rem,7vw,6.5rem)] leading-[0.95]">{name}</h2>
+            <p className="mt-5 max-w-[26ch] text-lead font-semibold">{focus}</p>
+            <p className="mt-4 hidden flex-wrap gap-2 text-sm font-medium sm:flex">
+              {keywords.map((k) => (
+                <span key={k} className="border border-white/30 bg-black/40 px-3 py-1 backdrop-blur-sm">
+                  {k}
+                </span>
+              ))}
+            </p>
+            <div className="mt-7">
+              <Action href={`/cohorts/${slug}`}>Meet {name}</Action>
+            </div>
+          </div>
+        ))}
+        finale={
+          <div className="mx-auto max-w-[60rem] text-center">
+            <p className="metal wide text-[clamp(2.25rem,6vw,5.5rem)] leading-[0.98]">
+              Four cohorts. <span className="block">One community.</span>
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Action href="/general-body">Join the Community</Action>
-              <Action href="#get-involved" variant="outline">
-                Ways to get involved
+              <Action href="/find-your-cohort" variant="outline">
+                Find your cohort
               </Action>
             </div>
           </div>
-        </div>
-        <OvalScene />
-      </section>
+        }
+      />
 
-      <section id="photos" aria-labelledby="photos-title" className="band">
-        <div className="shell">
-          <h2 id="photos-title" className="rise wide mb-12 max-w-[18ch] text-heading lg:mb-16">
-            More than a club. A community.
-          </h2>
-          <PhotoWall />
-        </div>
+      <section id="photos" aria-labelledby="photos-title">
+        <PhotoFlight titleId="photos-title" title="More than a club. A community." />
       </section>
 
       <section id="about" aria-labelledby="about-title" className="band rule border-t">
@@ -140,7 +168,10 @@ export default async function Home() {
                   className="group flex h-full flex-col justify-between gap-8 p-6 transition-colors hover:bg-white/5 lg:p-8"
                 >
                   <span className="flex items-center justify-between gap-4">
-                    <span className="wide text-cell">{c.name}</span>
+                    <span className="flex items-center gap-4">
+                      {trackNamed(c.name) && <CohortBadge slug={trackNamed(c.name)!.slug} className="size-12" />}
+                      <span className="wide text-cell">{c.name}</span>
+                    </span>
                     <ArrowRight
                       size={18}
                       aria-hidden="true"
