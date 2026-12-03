@@ -1,99 +1,73 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Action } from "@/components/action";
-import { PageHero } from "@/components/page-hero";
-import { ScrollWords } from "@/components/scroll-words";
-import { Band, Cells, Closing, Rows, Split } from "@/components/section";
+import { Band, Cells } from "@/components/section";
+import { photos } from "@/content/photos";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `Who we are, what we are here to do, and why blockchain is worth studying. ${site.name}.`,
+  description: `Who we are and what brings us together. ${site.name} is a welcoming student community for anyone curious about blockchain and crypto.`,
   alternates: { canonical: "/about" },
 };
 
-const gains = [
-  {
-    title: "Working code",
-    text: "Projects you can show, with the commits and reviews that went into them.",
-  },
-  {
-    title: "Technical judgment",
-    text: "The ability to read a protocol, find its assumptions, and say whether it needs a chain at all.",
-  },
-  {
-    title: "Collaborators",
-    text: "Engineers, designers, economists, and writers who are working on the same problems.",
-  },
-  {
-    title: "A way into the field",
-    text: "Conversations with people who work in it, and practice explaining what you know.",
-  },
-];
-
-const commitments = [
-  {
-    title: "Education",
-    text: "Teach from first principles. Nobody should need to trust a claim they could check.",
-  },
-  {
-    title: "Innovation",
-    text: "Try things that might not work, and write down what happened either way.",
-  },
-  {
-    title: "Collaboration",
-    text: "Share code, credit, and questions across majors and experience levels.",
-  },
+const values = [
+  { title: "Community first", text: "Friends first, crypto second. Everyone is welcome, and everyone belongs." },
+  { title: "Learn together", text: "No question is too basic. We grow by teaching and helping each other." },
+  { title: "Open doors", text: "Speakers, trips, and opportunities that connect students to the industry." },
 ];
 
 export default function About() {
+  const photo = photos.clubRoom;
   return (
     <>
-      <PageHero
-        title="Students building what comes next."
-        action={<Action href="/join">Join the Club</Action>}
-      >
-        {site.name} brings together students, developers, researchers, and founders who are interested in
-        blockchain, Web3, smart contracts, and decentralized systems.
-      </PageHero>
-
-      <Split title="Our mission">
-        <ScrollWords
-          className="wide text-heading"
-          text="Build, learn, research, and connect through blockchain technology."
-        />
-        <p className="muted mt-8 max-w-[62ch] text-lead">
-          There is room here for people who write protocols and contracts, and for people who study markets,
-          policy, cryptography, or design. What ties it together is wanting to understand how these systems
-          work before deciding what to think of them.
-        </p>
-      </Split>
-
-      <Split title="Why blockchain matters" tone="scarlet">
-        <div className="grid max-w-[62ch] gap-6">
-          <p className="text-lead">
-            Most shared records depend on one organization keeping them honest. Blockchains let people who
-            don’t know or trust each other keep a record together, and let anyone verify it.
-          </p>
-          <p>
-            That makes new things possible: money that settles in minutes across borders, software that
-            cannot be quietly changed, and proof of a fact without handing over the data behind it.
-          </p>
-          <p>
-            It also brings real costs in speed, complexity, security, and misuse. Studying the trade-offs
-            honestly is part of the work.
-          </p>
+      <section className="bg-black pt-20 pb-[clamp(5rem,10vw,10rem)] text-white lg:pt-28">
+        <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-6">
+            <h1 className="enter wide max-w-[12ch] text-title">About us.</h1>
+            <div className="enter mt-10 grid max-w-[58ch] gap-6 text-lead">
+              <p>
+                {site.name} is a student community for anyone curious about blockchain and crypto. Some of our
+                members write code, some study markets, and plenty just joined to see what all the buzz is about.
+                Everyone is welcome here.
+              </p>
+              <p>
+                Our general body is open to every Ohio State student, with guest speakers, education panels,
+                giveaways, and events that make it easy to learn the basics and meet great people. Members who want
+                to go deeper join one of our four cohorts: Builders, Research, Investment, and Growth.
+              </p>
+              <p>
+                Above all, we are a community. We learn together, travel to conferences together, and help each
+                other find internships, jobs, and new friends along the way. Come to a meeting and see for
+                yourself.
+              </p>
+            </div>
+            <div className="enter mt-10 flex flex-wrap gap-3">
+              <Action href="/general-body">Join the general body</Action>
+              <Action href="/cohorts" variant="outline">
+                Explore the cohorts
+              </Action>
+            </div>
+          </div>
+          <div className="relative aspect-[4/5] overflow-hidden bg-panel lg:col-span-6 lg:self-start">
+            <Image
+              src={photo.full}
+              alt={photo.alt}
+              fill
+              priority
+              sizes="(min-width: 64rem) 46vw, 100vw"
+              placeholder="blur"
+              className="object-cover"
+              style={{ objectPosition: `${photo.focus[0] * 100}% ${photo.focus[1] * 100}%` }}
+            />
+            <span aria-hidden="true" className="absolute bottom-0 left-0 size-5 bg-scarlet" />
+          </div>
         </div>
-      </Split>
+      </section>
 
-      <Split title="What you gain">
-        <Rows items={gains} />
-      </Split>
-
-      <Band title="What we commit to">
-        <Cells items={commitments} />
+      <Band title="What we’re about">
+        <Cells items={values} />
       </Band>
-
-      <Closing title="Come see how it works." href="/join" label="Join the Club" />
     </>
   );
 }

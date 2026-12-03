@@ -1,5 +1,5 @@
 import { cohorts, type Cohort } from "../content/cohorts.ts";
-import { people, type Person, type TeamGroupId } from "../content/people.ts";
+import { people, type Person } from "../content/people.ts";
 import { projects, type Project } from "../content/projects.ts";
 
 type Sources = { cohorts: Cohort[]; people: Person[]; projects: Project[] };
@@ -38,10 +38,8 @@ export function validate({ cohorts, people, projects }: Sources): string[] {
 const problems = validate({ cohorts, people, projects });
 if (problems.length > 0) throw new Error(`Content errors:\n- ${problems.join("\n- ")}`);
 
-const statusOrder = { active: 0, upcoming: 1, complete: 2 } as const;
-
-/** Cohorts in menu order: in session first, then upcoming, then past, keeping file order within each. */
-export const orderedCohorts = [...cohorts].sort((a, b) => statusOrder[a.status] - statusOrder[b.status]);
+/** Cohorts in menu order: the order of src/content/cohorts.ts. */
+export const orderedCohorts = cohorts;
 
 export const getCohort = (slug: string) => cohorts.find((c) => c.slug === slug);
 
@@ -50,8 +48,11 @@ export const cohortMembers = (slug: string, from: Person[] = people) =>
 
 export const cohortProjects = (slug: string, from: Project[] = projects) => from.filter((p) => p.cohort === slug);
 
-export const groupMembers = (group: TeamGroupId, from: Person[] = people) =>
-  from.filter((p) => p.team?.group === group);
+/** The executive board, in file order. */
+export const execBoard = (from: Person[] = people) => from.filter((p) => p.team);
+
+/** Everyone in at least one cohort who holds no executive role. */
+export const cohortRoster = (from: Person[] = people) => from.filter((p) => !p.team && p.cohorts?.length);
 
 /** A person's role within one cohort, as one line. */
 export function cohortRole(person: Person, slug: string): string | undefined {

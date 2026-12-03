@@ -130,3 +130,17 @@ export const scenes: Scene[] = [
     tall: [{ photo: "conferenceStage", rect: [0, 0.1, 1, 0.46], drift: [-0.02, 0] }],
   },
 ];
+
+/**
+ * The General Body event photos page, in order. Add a photo above (two copies
+ * in src/assets/photos/), then list its id here. `wide` spans two columns.
+ */
+export const eventGallery: { photo: PhotoId; wide?: boolean }[] = [
+  { photo: "rooftop", wide: true },
+  { photo: "rareEvo" },
+  { photo: "austinNight" },
+  { photo: "conferenceGroup", wide: true },
+  { photo: "classroom" },
+  { photo: "clubRoom" },
+  { photo: "conferenceStage", wide: true },
+];

@@ -16,7 +16,7 @@
  *       { label: "Source", url: "https://github.com/..." },
  *       { label: "Live demo", url: "https://..." },
  *     ],
- *     cohort: "builders-fall-2026",         // optional, a slug from cohorts.ts
+ *     cohort: "builders",         // optional, a slug from cohorts.ts
  *     image: "/projects/name.webp",         // optional, 16:9, in public/projects/
  *     contributors: ["Name", "Name"],       // optional, with their permission
  *   },
@@ -77,6 +77,6 @@ export const projects: Project[] = [
     stack: ["Python", "Supabase", "Next.js", "GitHub Actions"],
     flow: ["Approved feeds", "Collectors", "Tagged database", "Reader"],
     links: [{ label: "View source", url: "https://github.com/osucryptoclub/research-pipeline" }],
-    cohort: "builders-fall-2026",
+    cohort: "builders",
   },
 ];
