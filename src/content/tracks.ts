@@ -5,7 +5,7 @@
  */
 
 export type Track = {
-  slug: "builders" | "investments" | "research" | "marketing";
+  slug: "builders" | "investment" | "research" | "growth";
   name: string;
   focus: string;
   description: string;
@@ -35,11 +35,11 @@ export const tracks: Track[] = [
     areas: ["blockchain-development", "smart-contracts", "web3-dapps", "ai-blockchain"],
   },
   {
-    slug: "investments",
-    name: "Investments",
+    slug: "investment",
+    name: "Investment",
     focus: "Digital assets, financial markets, and investment analysis.",
     description:
-      "The Investments cohort explores the intersection of blockchain technology and financial markets. Members study digital assets, evaluate investment opportunities, analyze market trends, and develop informed investment strategies.",
+      "The Investment cohort explores the intersection of blockchain technology and financial markets. Members study digital assets, evaluate investment opportunities, analyze market trends, and develop informed investment strategies.",
     keywords: ["Tokenomics", "Valuation", "DeFi", "Venture capital"],
     activities: [
       "Cryptocurrency market analysis",
@@ -70,11 +70,11 @@ export const tracks: Track[] = [
     areas: ["research", "cryptography", "zero-knowledge", "ai-blockchain"],
   },
   {
-    slug: "marketing",
-    name: "Marketing",
-    focus: "Branding, communications, partnerships, and community growth.",
+    slug: "growth",
+    name: "Growth",
+    focus: "Our newest cohort: content, events, partnerships, and community growth.",
     description:
-      "The Marketing cohort builds the organization’s identity and expands its presence across Ohio State and the broader blockchain ecosystem. Members lead creative campaigns, develop partnerships, and connect the organization with industry professionals.",
+      "Growth is brand new this year, and founding members are shaping it now. Members run the club’s social media and content, help plan events, and build partnerships that bring more Ohio State students into the community.",
     keywords: ["Brand", "Content", "Partnerships", "Events"],
     activities: [
       "Social media and content creation",

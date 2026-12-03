@@ -10,15 +10,13 @@ You don't need to touch the layout to keep the site current. Everything officers
 
 | To change | Edit |
 | --- | --- |
-| Email, Discord, GroupMe, and social links | `src/content/site.ts` |
+| Email (where interest forms are sent), GroupMe (and its QR code), and social links | `src/content/site.ts` |
 | Events | `src/content/events.ts` |
-| Photos and the order of the introduction | `src/content/photos.ts` (files in `src/assets/photos/`) |
+| Photos, the introduction, and the event photos page | `src/content/photos.ts` (files in `src/assets/photos/`) |
 | Projects, research, and hackathon work | `src/content/projects.ts` |
-| People: names, roles, cohorts, achievements, links | `src/content/people.ts` |
-| Leadership groups | `src/content/team.ts` |
-| Cohorts (each gets a page and a menu entry) | `src/content/cohorts.ts` |
-| The four tracks, with a logo and diagram each | `src/content/tracks.ts` |
-| Next application window and countdown | `src/content/applications.ts` |
+| People: exec board, cohort members, photos, LinkedIn | `src/content/people.ts` |
+| Cohorts: what they do, what they have done, next semester | `src/content/cohorts.ts` |
+| The four tracks, with a logo, diagram, and lab each | `src/content/tracks.ts` |
 | Sponsors and partnership options | `src/content/sponsors.ts` |
 | The areas on What We Do | `src/content/areas.ts` (each has a diagram in `src/components/area-glyph.tsx`) |
 | Why people join and how they contribute | `src/content/community.ts` |
@@ -30,10 +28,10 @@ How the content behaves:
 - **Links set to `null`** show as "coming soon" text and cannot be clicked. Add the URL and the link appears everywhere.
 - **Events** sort themselves and move to "Past" within about an hour of ending. Dates need a UTC offset: `-05:00` in winter, `-04:00` in summer. A bad date fails the build and names the event.
 - **Projects** need at least one public link.
-- **People** are listed once. A `team` role puts them on the Team page; each `cohorts` entry puts them on that cohort's page. Delete the entry to remove them everywhere.
+- **People** are listed once. A `team` role puts them in the exec row of the Team page, in file order; cohort members fill the grid below it and their cohort pages. Delete the entry to remove them everywhere.
 - **Cohorts** need only an entry in `cohorts.ts`. Projects join a cohort with `cohort: "<slug>"`. A typo in a cohort, team, or id fails the build and names the entry.
-- **The countdown** stays on "Date to be announced" until `applications.opens` is set, counts down to it, shows the apply button while open, and says when it closed.
-- **Team groups** with no members show a placeholder.
+- **The interest form** on /cohorts emails submissions, resumes included, to `site.email` through FormSubmit. It stays switched off until the email is set. The first submission triggers a one-time confirmation email to that inbox; click its link to start receiving them.
+- **The GroupMe QR code** on /general-body is generated from the GroupMe link, so changing the link updates the code.
 - **Photos and logos** go in `public/team/` and `public/sponsors/`.
 
 Only publish what is confirmed. No unverified events, sponsors, members, or results.

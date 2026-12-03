@@ -101,7 +101,7 @@ export function SiteHeader() {
                         className="flex items-center gap-3 py-1.5 pl-1 text-lg aria-[current=page]:underline aria-[current=page]:underline-offset-4"
                       >
                         <span aria-hidden="true" className="size-2 bg-white" />
-                        {c.name}, {c.term}
+                        {c.name}
                       </Link>
                     </li>
                   ))}

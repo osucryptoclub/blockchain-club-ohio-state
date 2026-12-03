@@ -4,7 +4,6 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { cohortStatuses } from "@/content/cohorts";
 import { orderedCohorts } from "@/lib/roster";
 
 /** The Cohorts entry in the main menu: a link-styled button that opens every cohort. */
@@ -84,16 +83,11 @@ export function CohortsMenu({ label }: { label: string }) {
                   className="group/item flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4 transition-colors hover:bg-white/5 aria-[current=page]:bg-white/5"
                 >
                   <span>
-                    <span className="block font-semibold">
-                      {c.name} <span className="font-normal text-white/70">· {c.term}</span>
+                    <span className="flex items-center gap-2.5 font-semibold">
+                      {c.name}
+                      {c.isNew && <span className="bg-scarlet px-1.5 py-0.5 text-xs font-semibold">New</span>}
                     </span>
-                    <span className="mt-1 flex items-center gap-2 text-sm text-gray-400">
-                      <span
-                        aria-hidden="true"
-                        className={`size-1.5 ${c.status === "active" ? "bg-scarlet" : "bg-gray-400"}`}
-                      />
-                      {cohortStatuses[c.status]}
-                    </span>
+                    <span className="mt-1 block text-sm text-gray-400">{c.focus.slice(0, 2).join(" · ")}</span>
                   </span>
                   <ArrowRight
                     size={16}
@@ -104,8 +98,12 @@ export function CohortsMenu({ label }: { label: string }) {
               </li>
             ))}
           </ul>
-          <Link href="/cohorts" className="flex items-center gap-2 px-5 py-4 text-sm font-semibold hover:underline">
-            All cohorts and how they work
+          <Link
+            href="/cohorts"
+            aria-current={pathname === "/cohorts" ? "page" : undefined}
+            className="flex items-center gap-2 px-5 py-4 text-sm font-semibold hover:underline"
+          >
+            Overview and interest form
           </Link>
         </div>
       </div>

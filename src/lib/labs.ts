@@ -39,7 +39,7 @@ export function heist(order: Step[], vaultStart = 8): Heist {
   return { outcome: thief > 1 ? "drained" : thief === 1 ? "safe" : "locked", events, vault, thief };
 }
 
-/* ---------- Investments: constant-product pool ---------- */
+/* ---------- Investment: constant-product pool ---------- */
 
 export type Pool = { cash: number; coins: number };
 export const FEE = 0.003;
@@ -126,7 +126,7 @@ export function cheatRound(key: number, nonce: number, guess: 0 | 1, challenge: 
   return { commitment, challenge, response, accepted: verify(key, { commitment, challenge, response }) };
 }
 
-/* ---------- Marketing: spreading through a network ---------- */
+/* ---------- Growth: spreading through a network ---------- */
 
 export type Network = { points: { x: number; y: number }[]; links: number[][] };
 

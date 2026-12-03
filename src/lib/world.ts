@@ -14,13 +14,13 @@ export type Material = 0 | 1 | 2 | 3 | 4 | 5;
 
 export type Box = { at: Vec; half: Vec; yaw?: number; material: Material; glow?: number; alpha?: number };
 
-export type TrackSlug = "builders" | "investments" | "research" | "marketing";
+export type TrackSlug = "builders" | "investment" | "research" | "growth";
 
 export const MONUMENTS: Record<TrackSlug, { at: Vec; yaw: number }> = {
   builders: { at: [-1.3, 0, 0.5], yaw: 0.5 },
-  investments: { at: [-0.95, 0, -0.82], yaw: -0.35 },
+  investment: { at: [-0.95, 0, -0.82], yaw: -0.35 },
   research: { at: [0.95, 0, -0.82], yaw: 0.6 },
-  marketing: { at: [1.3, 0, 0.5], yaw: -0.5 },
+  growth: { at: [1.3, 0, 0.5], yaw: -0.5 },
 };
 
 const box = (at: Vec, half: Vec, material: Material, extra: Partial<Box> = {}): Box => ({ at, half, material, ...extra });
@@ -50,7 +50,7 @@ export function monument(slug: TrackSlug, t: number): Box[] {
         box([0, 0.2 + drop + 0.035, 0], [0.17, 0.035, 0.17], 1, { glow: 0.35 }),
       ];
     }
-    case "investments":
+    case "investment":
       // A rising chart folded around a corner.
       return [0.1, 0.19, 0.3, 0.42].map((h, i) => {
         const breathe = h * (1 + 0.05 * Math.sin(t * 1.3 + i * 1.1));
@@ -64,7 +64,7 @@ export function monument(slug: TrackSlug, t: number): Box[] {
         box([0, 0.21, 0], [0.075, 0.075, 0.075], 1, { yaw: t * 0.5, glow: 0.5 }),
         box([0, 0.21, 0], [0.18, 0.18, 0.18], 5, { alpha: 0.1 }),
       ];
-    case "marketing":
+    case "growth":
       // A block sending its signal outward.
       return [
         box([0, 0.16, 0], [0.085, 0.085, 0.085], 1, { glow: 0.45 }),

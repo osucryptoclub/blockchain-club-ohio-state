@@ -15,9 +15,9 @@ type Slug = Track["slug"];
 /** Each track's slab color: top, left, right. */
 const tones: Record<Slug, [string, string, string]> = {
   builders: ["#bb0000", "#8b0000", "#5c0000"],
-  investments: ["#ffffff", "#c3cace", "#8d969c"],
+  investment: ["#ffffff", "#c3cace", "#8d969c"],
   research: ["#5b6368", "#33383b", "#1d2022"],
-  marketing: ["#e8443a", "#a3140d", "#6b0b07"],
+  growth: ["#e8443a", "#a3140d", "#6b0b07"],
 };
 
 /** The block a person has built so far, one slab per answer. */

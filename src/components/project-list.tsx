@@ -38,7 +38,7 @@ function CohortTag({ slug }: { slug: string }) {
       href={`/cohorts/${slug}`}
       className="inline-flex items-center gap-2 bg-scarlet px-2.5 py-1 text-white hover:bg-scarlet-dark"
     >
-      {cohort.name} cohort · {cohort.term}
+      {cohort.name} cohort
     </Link>
   );
 }

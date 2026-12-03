@@ -12,6 +12,8 @@ const cohort: Cohort = {
   term: "Fall",
   status: "active",
   summary: "",
+  intro: [],
+  ahead: [],
   focus: [],
   teams: [{ name: "Collectors", focus: "" }],
 };

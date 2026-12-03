@@ -40,7 +40,7 @@ function Builders() {
 }
 
 /** Candles climbing through a drawdown, with their running mean. */
-function Investments() {
+function Investment() {
   const closes = [0.22, 0.3, 0.26, 0.4, 0.5, 0.44, 0.36, 0.48, 0.62, 0.58, 0.74, 0.88];
   const px = (v: number) => 350 - v * 300;
   const x = (i: number) => 26 + i * 31.5;
@@ -127,7 +127,7 @@ function Research() {
 }
 
 /** A signal leaving one block and reaching others. */
-function Marketing() {
+function Growth() {
   const reached: [number, number, number][] = [
     [88, -38, 1],
     [88, 168, 1],
@@ -156,9 +156,9 @@ function Marketing() {
 
 const glyphs: Record<Track["slug"], () => ReactNode> = {
   builders: Builders,
-  investments: Investments,
+  investment: Investment,
   research: Research,
-  marketing: Marketing,
+  growth: Growth,
 };
 
 export function CohortGlyph({ slug, className = "" }: { slug: Track["slug"]; className?: string }) {

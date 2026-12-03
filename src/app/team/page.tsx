@@ -1,84 +1,71 @@
 import type { Metadata } from "next";
-import { TextLink } from "@/components/action";
-import { CohortCards } from "@/components/cohort-cards";
-import { LeaderCards } from "@/components/leader-cards";
 import { Mark } from "@/components/logo";
-import { PageHero } from "@/components/page-hero";
-import { PeopleGrid, PersonCard } from "@/components/person-card";
-import { Band, Closing } from "@/components/section";
+import { Closing } from "@/components/section";
+import { TeamCard } from "@/components/team-card";
 import { site } from "@/content/site";
-import { team } from "@/content/team";
-import { groupMembers, orderedCohorts } from "@/lib/roster";
+import { cohortRole, cohortRoster, execBoard, getCohort } from "@/lib/roster";
 
 export const metadata: Metadata = {
   title: "Team",
-  description: `The students who lead ${site.name}, and the cohorts that make it up.`,
+  description: `Meet the students who lead ${site.name}, and the members of our cohorts.`,
   alternates: { canonical: "/team" },
 };
 
-/** The president and vice presidents have their own cards above. */
-const officers = new Set(["president", "vice-president"]);
+/** The first cohort a member is in, as one line, e.g. "Builders · Collectors". */
+function memberRole(person: Parameters<typeof cohortRole>[0]) {
+  const first = person.cohorts?.[0];
+  if (!first) return undefined;
+  const cohort = getCohort(first.cohort);
+  return [cohort?.name, cohortRole(person, first.cohort)].filter(Boolean).join(" · ");
+}
 
 export default function Team() {
-  const groups = team.filter((g) => !officers.has(g.id)).map((group) => ({ group, members: groupMembers(group.id) }));
+  const exec = execBoard();
+  const members = cohortRoster();
   return (
     <>
-      <PageHero title="Run by students.">
-        Student officers lead the club, and its work happens in four cohorts.
-      </PageHero>
-
-      <Band title="Leadership">
-        <LeaderCards />
-      </Band>
-
-      <Band title="Teams">
-        <ul className="rule grid border-t border-l md:grid-cols-2">
-          {groups.map(({ group, members }) => (
-            <li
-              key={group.id}
-              className={`rule flex flex-col justify-between gap-8 border-r border-b p-6 md:min-h-64 lg:p-8 ${members.length > 0 ? "md:col-span-2" : ""}`}
-            >
-              <div>
-                <h3 className="wide text-cell">{group.name}</h3>
-                <p className="muted mt-3 max-w-[40ch]">{group.responsibility}</p>
-              </div>
-              {members.length > 0 ? (
-                <PeopleGrid>
-                  {members.map((m) => (
-                    <PersonCard key={m.id} person={m} role={m.team?.role} />
-                  ))}
-                </PeopleGrid>
-              ) : (
-                <p className="flex items-center gap-4">
-                  <Mark className="h-6 w-9 text-scarlet" />
-                  {group.placeholder ?? "To be announced"}
-                </p>
-              )}
-            </li>
-          ))}
-          <li className="rule flex flex-col justify-between gap-8 border-r border-b p-6 md:min-h-64 lg:p-8">
-            <div>
-              <h3 className="wide text-cell">Cohort members</h3>
-              <p className="muted mt-3 max-w-[40ch]">
-                Recognized on their cohort’s page, with their team and their work.
-              </p>
-            </div>
-            <p className="flex flex-wrap gap-x-8 gap-y-3">
-              {orderedCohorts.map((c) => (
-                <TextLink key={c.slug} href={`/cohorts/${c.slug}`}>
-                  {c.name}, {c.term}
-                </TextLink>
-              ))}
+      <section className="pt-20 pb-[clamp(5rem,10vw,10rem)] lg:pt-28">
+        <div className="shell">
+          <header className="mb-14 lg:mb-20">
+            <p className="enter flex items-center gap-3 font-mono text-sm tracking-wider text-gray-400 uppercase">
+              <span aria-hidden="true" className="size-2 bg-scarlet" />
+              Who we are
             </p>
-          </li>
-        </ul>
-      </Band>
+            <h1 className="enter wide mt-5 text-title">
+              Our <span className="text-scarlet">team</span>
+            </h1>
+            <p className="enter muted mt-6 max-w-[48ch] text-lead">
+              Meet the people who make the club happen, from the executive board to the members building in every
+              cohort.
+            </p>
+          </header>
 
-      <Band title="Four cohorts">
-        <CohortCards />
-      </Band>
+          <h2 className="sr-only">Executive board</h2>
+          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+            {exec.map((p) => (
+              <TeamCard key={p.id} person={p} role={p.team?.role} />
+            ))}
+          </ul>
 
-      <Closing title="Want to help run it?" href="/join" label="Join the Club" />
+          <div aria-hidden="true" className="my-14 h-px bg-white/25 lg:my-20" />
+
+          <h2 className="mb-6 font-semibold">Cohort members</h2>
+          {members.length > 0 ? (
+            <ul className="grid grid-cols-3 gap-4 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8">
+              {members.map((p) => (
+                <TeamCard key={p.id} person={p} role={memberRole(p)} compact />
+              ))}
+            </ul>
+          ) : (
+            <p className="flex max-w-[56ch] items-center gap-4 text-lead">
+              <Mark className="h-6 w-9 shrink-0 text-scarlet" />
+              Cohort members are added here as they send in their photos.
+            </p>
+          )}
+        </div>
+      </section>
+
+      <Closing title="Want to be part of it?" href="/cohorts#interest" label="Join a cohort" />
     </>
   );
 }

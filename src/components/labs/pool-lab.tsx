@@ -18,7 +18,7 @@ const curve = Array.from({ length: 90 }, (_, i) => {
   return `${i ? "L" : "M"}${x(coins).toFixed(1)} ${y(K / coins).toFixed(1)}`;
 }).join("");
 
-/** Investments: buy from a pool, and watch a bot trade ahead. */
+/** Investment: buy from a pool, and watch a bot trade ahead. */
 export function PoolLab() {
   const [cash, setCash] = useState(10_000);
   const [bot, setBot] = useState(false);

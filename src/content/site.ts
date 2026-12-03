@@ -17,6 +17,12 @@ type Site = {
   name: string;
   tagline: string;
   description: string;
+  /**
+   * The club inbox. Interest form submissions (with resumes) are delivered
+   * here. The form stays switched off until this is set. The first submission
+   * sends a one-time confirmation email from FormSubmit to this inbox: click
+   * the link in it, and every submission after that arrives normally.
+   */
   email: string | null;
   /**
    * "unconfirmed": the footer says the club is student-run and not endorsed.
@@ -30,9 +36,9 @@ type Site = {
 
 export const site: Site = {
   name: "Blockchain Club at Ohio State",
-  tagline: "Building the Future of Decentralized Technology.",
+  tagline: "A welcoming community for anyone curious about crypto.",
   description:
-    "Bringing together builders, researchers, entrepreneurs, and innovators at Ohio State to explore blockchain, Web3, cryptography, and decentralized systems.",
+    "A friendly, student-run community at Ohio State where anyone can learn about blockchain and crypto, meet great people, and grow together. No experience needed.",
   email: null,
   registration: "unconfirmed",
   channels: [
@@ -45,7 +51,7 @@ export const site: Site = {
     {
       id: "groupme",
       label: "GroupMe",
-      purpose: "Quick announcements and reminders",
+      purpose: "The general body chat: events, announcements, and reminders",
       url: null,
     },
     {
@@ -82,18 +88,20 @@ export function channel(id: Channel["id"]): Channel {
  */
 export const navigation: { href: string; label: string; menu?: "cohorts" }[] = [
   { href: "/about", label: "About" },
-  { href: "/what-we-do", label: "What We Do" },
   { href: "/cohorts", label: "Cohorts", menu: "cohorts" },
-  { href: "/labs", label: "Labs" },
-  { href: "/projects", label: "Projects" },
-  { href: "/events", label: "Events" },
   { href: "/team", label: "Team" },
-  { href: "/sponsors", label: "Sponsors" },
+  { href: "/general-body", label: "General Body" },
 ];
 
 /** Pages linked from the footer but not the main menu. */
 export const secondaryNavigation = [
+  { href: "/general-body/events", label: "Event Photos" },
   { href: "/find-your-cohort", label: "Find Your Cohort" },
+  { href: "/labs", label: "Labs" },
+  { href: "/projects", label: "Projects" },
+  { href: "/events", label: "Events" },
+  { href: "/what-we-do", label: "What We Do" },
+  { href: "/sponsors", label: "Sponsors" },
   { href: "/contact", label: "Contact" },
   { href: "/brand", label: "Brand" },
 ];

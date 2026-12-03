@@ -3,7 +3,7 @@ import type { Track } from "../content/tracks.ts";
 import { sha256 } from "./sha256.ts";
 
 type Slug = Track["slug"];
-const slugs: Slug[] = ["builders", "investments", "research", "marketing"];
+const slugs: Slug[] = ["builders", "investment", "research", "growth"];
 
 /** The track an answer leans toward most, which colors its block. */
 export const leaning = (points: Partial<Record<Slug, number>>): Slug =>
@@ -11,7 +11,7 @@ export const leaning = (points: Partial<Record<Slug, number>>): Slug =>
 
 /** Scores for each track, best first. Ties keep the order of the earliest answer that favored one. */
 export function score(questions: Question[], chosen: number[]) {
-  const totals: Record<Slug, number> = { builders: 0, investments: 0, research: 0, marketing: 0 };
+  const totals: Record<Slug, number> = { builders: 0, investment: 0, research: 0, growth: 0 };
   const firstSeen: Partial<Record<Slug, number>> = {};
   for (const [i, pick] of chosen.entries()) {
     const points = questions[i]?.answers[pick]?.points ?? {};

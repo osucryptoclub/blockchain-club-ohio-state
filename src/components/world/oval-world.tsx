@@ -34,7 +34,7 @@ const IDLE = 6;
 type Wave = { origin: number; path: Broadcast; start: number };
 
 const clamp = (n: number) => Math.min(Math.max(n, 0), 1);
-const order: TrackSlug[] = ["builders", "investments", "research", "marketing"];
+const order: TrackSlug[] = ["builders", "investment", "research", "growth"];
 
 /**
  * The home page's opening: one continuous place. Scrolling moves the camera

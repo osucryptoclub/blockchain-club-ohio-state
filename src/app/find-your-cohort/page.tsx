@@ -5,7 +5,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Find Your Cohort",
-  description: `Six questions that point you to Builders, Investments, Research, or Marketing at ${site.name}.`,
+  description: `Six questions that point you to Builders, Investment, Research, or Growth at ${site.name}.`,
   alternates: { canonical: "/find-your-cohort" },
 };
 

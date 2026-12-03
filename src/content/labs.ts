@@ -1,7 +1,7 @@
 /** The four labs, one per track. Each slug matches a track in tracks.ts. */
 
 export type Lab = {
-  slug: "builders" | "investments" | "research" | "marketing";
+  slug: "builders" | "investment" | "research" | "growth";
   title: string;
   hook: string;
   /** What someone should understand afterwards. */
@@ -19,7 +19,7 @@ export const labs: Lab[] = [
     minutes: 3,
   },
   {
-    slug: "investments",
+    slug: "investment",
     title: "Move the market.",
     hook: "There is no order book here, only a formula. Trade against it, then meet the bot that trades ahead of you.",
     lesson:
@@ -35,7 +35,7 @@ export const labs: Lab[] = [
     minutes: 4,
   },
   {
-    slug: "marketing",
+    slug: "growth",
     title: "Start something that spreads.",
     hook: "Sixty-odd people, three messages, three rounds. Choose who hears it first and reach as many as you can.",
     lesson:

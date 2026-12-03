@@ -10,7 +10,7 @@ const net = network(11);
 const sx = (x: number) => 500 + x * 470;
 const sy = (y: number) => 320 + y * 470;
 
-/** Marketing: choose three people to tell first. */
+/** Growth: choose three people to tell first. */
 export function SpreadLab() {
   const [seeds, setSeeds] = useState<number[]>([]);
   const [round, setRound] = useState(-1);

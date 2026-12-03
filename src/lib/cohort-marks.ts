@@ -38,8 +38,8 @@ const builders: Shape[] = [
   face("deep", [105, 34], [60, 60], [60, 74], [105, 48]),
 ];
 
-/** Investments: a rising chart folded around the corner of the block. */
-const investments: Shape[] = (() => {
+/** Investment: a rising chart folded around the corner of the block. */
+const investment: Shape[] = (() => {
   const floor = (x: number) => (x <= 60 ? 86 + ((x - 15) * 26) / 45 : 112 - ((x - 60) * 26) / 45);
   return (
     [
@@ -61,8 +61,8 @@ const research: Shape[] = (() => {
   ];
 })();
 
-/** Marketing: a block sending its signal outward. */
-const marketing: Shape[] = [
+/** Growth: a block sending its signal outward. */
+const growth: Shape[] = [
   ...[53, 36].map((r, i) => {
     const [n, ne, se, s] = hex(42, 60, r - 4);
     return line(i ? "line" : "soft", 9, n, ne, se, s);
@@ -70,4 +70,4 @@ const marketing: Shape[] = [
   ...block(42, 60, 20, ["accent", "accent", "deep"]),
 ];
 
-export const cohortMarks = { builders, investments, research, marketing };
+export const cohortMarks = { builders, investment, research, growth };

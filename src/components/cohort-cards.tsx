@@ -7,9 +7,9 @@ import { trackNumber, tracks, type Track } from "@/content/tracks";
 /** Each cohort keeps the palette and gets its own ground. */
 export const cohortGrounds: Record<Track["slug"], string> = {
   builders: "bg-[linear-gradient(135deg,#8b0000,#3a0000_70%)]",
-  investments: "bg-[linear-gradient(135deg,#101c33,#070c17_70%)]",
+  investment: "bg-[linear-gradient(135deg,#101c33,#070c17_70%)]",
   research: "bg-[linear-gradient(135deg,#1f2023,#0b0b0c_70%)]",
-  marketing: "bg-[radial-gradient(circle_at_85%_40%,#5c0000,#10080a_62%)]",
+  growth: "bg-[radial-gradient(circle_at_85%_40%,#5c0000,#10080a_62%)]",
 };
 
 /** The four cohorts as linked cards. */
