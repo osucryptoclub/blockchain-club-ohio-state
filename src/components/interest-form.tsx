@@ -19,16 +19,15 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
 const years = ["First year", "Second year", "Third year", "Fourth year", "Fifth year or more", "Graduate student"];
 
 /**
- * The cohort interest form. Submissions, resume included, are emailed to the
- * club inbox through FormSubmit (formsubmit.co), so the site needs no server
- * code or keys. Without an inbox set in src/content/site.ts the form is shown
- * switched off.
+ * The cohort interest form. It posts to `interestFormEndpoint` in
+ * src/content/site.ts, which emails each submission, resume included, to the
+ * club inbox. Without an endpoint the form is shown switched off.
  */
-export function InterestForm({ email, cohorts }: { email: string | null; cohorts: Cohort[] }) {
-  const off = !email;
+export function InterestForm({ endpoint, cohorts }: { endpoint: string | null; cohorts: Cohort[] }) {
+  const off = !endpoint;
   return (
     <form
-      action={email ? `https://formsubmit.co/${email}` : undefined}
+      action={endpoint ?? undefined}
       method="POST"
       encType="multipart/form-data"
       className="grid gap-6"

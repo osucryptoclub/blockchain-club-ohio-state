@@ -21,7 +21,7 @@ export default function About() {
   const photo = photos.clubRoom;
   return (
     <>
-      <section className="bg-black pt-20 pb-[clamp(5rem,10vw,10rem)] text-white lg:pt-28">
+      <section className="bg-mist pt-20 pb-[clamp(5rem,10vw,10rem)] text-black lg:pt-28">
         <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
             <h1 className="enter wide max-w-[12ch] text-title">About us.</h1>
@@ -37,7 +37,7 @@ export default function About() {
                 to go deeper join one of our four cohorts: Builders, Research, Investment, and Growth.
               </p>
               <p>
-                Above all, we are a community. We learn together, travel to conferences together, and help each
+                Why join? Because of the people. We learn together, travel to conferences together, and help each
                 other find internships, jobs, and new friends along the way. Come to a meeting and see for
                 yourself.
               </p>
@@ -65,7 +65,7 @@ export default function About() {
         </div>
       </section>
 
-      <Band title="What we’re about">
+      <Band title="What we’re about" tone="paper">
         <Cells items={values} />
       </Band>
     </>

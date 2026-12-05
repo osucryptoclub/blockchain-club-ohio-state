@@ -65,7 +65,7 @@ export default async function CohortPage({ params }: PageProps<"/cohorts/[slug]"
 
   return (
     <>
-      <PageHero title={`${cohort.name}.`} action={<Action href="/cohorts#interest">Join {cohort.name}</Action>}>
+      <PageHero tone="day" title={`${cohort.name}.`} action={<Action href="/cohorts#interest">Join {cohort.name}</Action>}>
         {cohort.isNew ? `New this year. ${cohort.summary.replace(/^Our newest cohort\. /, "")}` : cohort.summary}
       </PageHero>
 
@@ -81,7 +81,7 @@ export default async function CohortPage({ params }: PageProps<"/cohorts/[slug]"
         </section>
       )}
 
-      <Split title="What we do">
+      <Split title="What we do" tone="mist">
         <div className="grid max-w-[62ch] gap-6">
           {cohort.intro.map((p, i) => (
             <p key={p} className={i === 0 ? "text-lead" : "muted"}>
@@ -98,7 +98,7 @@ export default async function CohortPage({ params }: PageProps<"/cohorts/[slug]"
           ))}
         </ul>
         {lab && (
-          <div className="mt-12 border border-white/30 p-6 lg:p-8">
+          <div className="mt-12 border border-black/15 bg-white p-6 lg:p-8">
             <h3 className="wide text-cell">{lab.title}</h3>
             <p className="muted mt-3 mb-5 max-w-[52ch]">{lab.hook}</p>
             <TextLink href={`/labs/${lab.slug}`}>Try the lab</TextLink>
@@ -153,7 +153,7 @@ export default async function CohortPage({ params }: PageProps<"/cohorts/[slug]"
         </Band>
       )}
 
-      <section className="band rule border-t">
+      <section className="band bg-mist text-black">
         <div className="shell">
           <h2 className="mb-6 font-semibold">Other cohorts</h2>
           <p className="flex flex-wrap gap-x-10 gap-y-3 text-lead">

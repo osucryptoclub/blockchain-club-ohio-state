@@ -74,6 +74,21 @@ export function CohortsMenu({ label }: { label: string }) {
           <p className="border-b border-white/10 px-5 pt-4 pb-3 font-mono text-xs tracking-wider text-gray-400 uppercase">
             Cohorts
           </p>
+          <Link
+            href="/cohorts"
+            aria-current={pathname === "/cohorts" ? "page" : undefined}
+            className="group/item flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4 transition-colors hover:bg-white/5 aria-[current=page]:bg-white/5"
+          >
+            <span>
+              <span className="block font-semibold">Overview</span>
+              <span className="mt-1 block text-sm text-gray-400">All four cohorts and the interest form</span>
+            </span>
+            <ArrowRight
+              size={16}
+              aria-hidden="true"
+              className="shrink-0 text-white/50 transition-transform duration-300 group-hover/item:translate-x-1 group-hover/item:text-white"
+            />
+          </Link>
           <ul>
             {orderedCohorts.map((c) => (
               <li key={c.slug}>
@@ -98,13 +113,6 @@ export function CohortsMenu({ label }: { label: string }) {
               </li>
             ))}
           </ul>
-          <Link
-            href="/cohorts"
-            aria-current={pathname === "/cohorts" ? "page" : undefined}
-            className="flex items-center gap-2 px-5 py-4 text-sm font-semibold hover:underline"
-          >
-            Overview and interest form
-          </Link>
         </div>
       </div>
     </div>

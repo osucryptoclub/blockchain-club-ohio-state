@@ -15,6 +15,7 @@ export default function Join() {
   return (
     <>
       <PageHero
+        tone="day"
         title="Join the Club."
         action={
           <>
@@ -52,7 +53,7 @@ export default function Join() {
         </div>
       </section>
 
-      <Split id="channels" title="Where to find us">
+      <Split id="channels" title="Where to find us" tone="mist">
         <ChannelList />
       </Split>
     </>

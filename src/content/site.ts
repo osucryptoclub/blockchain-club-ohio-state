@@ -39,6 +39,7 @@ export const site: Site = {
   tagline: "A welcoming community for anyone curious about crypto.",
   description:
     "A friendly, student-run community at Ohio State where anyone can learn about blockchain and crypto, meet great people, and grow together. No experience needed.",
+  // TODO(content): the club’s crypto club email. Turns on the interest form. See TODO-content.md.
   email: null,
   registration: "unconfirmed",
   channels: [
@@ -87,6 +88,7 @@ export function channel(id: Channel["id"]): Channel {
  * every cohort in src/content/cohorts.ts, so new cohorts appear on their own.
  */
 export const navigation: { href: string; label: string; menu?: "cohorts" }[] = [
+  { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/cohorts", label: "Cohorts", menu: "cohorts" },
   { href: "/team", label: "Team" },
@@ -110,3 +112,11 @@ export const disclaimer = {
   registered: `We, ${site.name}, are a registered student organization at The Ohio State University. Registration shall not be construed as Ohio State's approval, endorsement, or sponsorship of our registered student organization's publications, activities, purposes, actions or positions.`,
   unconfirmed: `${site.name} is run by students. This website is not a publication of The Ohio State University, and nothing on it should be read as the university's approval, endorsement, or sponsorship.`,
 }[site.registration];
+
+/**
+ * Where the cohort interest form posts. FormSubmit (formsubmit.co) emails each
+ * submission, resume attached, to `site.email`, with no account or server code.
+ * To use Formspree instead, replace this with the form's endpoint, e.g.
+ * "https://formspree.io/f/xxxxxxx". Null keeps the form switched off.
+ */
+export const interestFormEndpoint: string | null = site.email ? `https://formsubmit.co/${site.email}` : null;

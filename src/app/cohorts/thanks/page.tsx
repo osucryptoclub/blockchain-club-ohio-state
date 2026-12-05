@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 export default function Thanks() {
   return (
     <PageHero
+      tone="day"
       title="Thanks! We got it."
       action={
         <>

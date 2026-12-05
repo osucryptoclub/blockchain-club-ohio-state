@@ -17,6 +17,9 @@
   --color-scarlet: #bb0000;
   --color-scarlet-dark: #8b0000;
   --color-gray-400: #a7b1b7;
+  /* Daylight: warm, light grounds for the welcoming pages. */
+  --color-mist: #f7f3f0;
+  --color-blush: #f9e3e1;
 
   --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, Consolas, monospace;
