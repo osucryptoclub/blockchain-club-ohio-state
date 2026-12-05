@@ -2,10 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { Action, TextLink } from "@/components/action";
-import { ChannelList } from "@/components/channel-list";
 import { CohortBadge } from "@/components/cohort-logo";
 import { EventKinds, EventList } from "@/components/event-list";
-import { OvalStatic } from "@/components/oval-static";
 import { PhotoFlight } from "@/components/photo-flight";
 import { ScrollWords } from "@/components/scroll-words";
 import { Cells } from "@/components/section";
@@ -251,29 +249,6 @@ export default async function Home() {
           </div>
         </section>
       )}
-
-      <section id="community" className="band relative isolate overflow-hidden bg-scarlet text-white">
-        <OvalStatic className="absolute -top-[25rem] -right-72 -z-10 size-[56rem] text-white/35 max-lg:hidden" />
-        <div className="shell">
-          <h2 className="rise wide max-w-[13ch] text-title">Better together.</h2>
-          <div className="mt-16 grid gap-x-16 gap-y-14 lg:mt-28 lg:grid-cols-2">
-            <div>
-              <p className="max-w-[40ch] text-lead">
-                You don’t need any experience to start. Bring your curiosity, and we’ll help with the rest.
-              </p>
-              <div className="mt-10 flex flex-wrap gap-3">
-                <Action href="/general-body" variant="inverse">
-                  Join the Community
-                </Action>
-              </div>
-            </div>
-            <div>
-              <h3 className="mb-5 font-semibold">Where to find us</h3>
-              <ChannelList />
-            </div>
-          </div>
-        </div>
-      </section>
     </>
   );
 }
