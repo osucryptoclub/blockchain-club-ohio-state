@@ -15,11 +15,11 @@ export const metadata: Metadata = {
 export default function EventPhotos() {
   return (
     <>
-      <PageHero title="Good times, together." action={<Action href="/general-body#groupme">Come to the next one</Action>}>
+      <PageHero tone="day" title="Good times, together." action={<Action href="/general-body#groupme">Come to the next one</Action>}>
         Side events, socials, speaker nights, and trips. Everything here was open to anyone in the general body.
       </PageHero>
 
-      <section className="band">
+      <section className="band bg-white">
         <div className="shell">
           <h2 className="sr-only">Photos</h2>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

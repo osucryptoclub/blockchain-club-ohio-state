@@ -6,7 +6,7 @@ import { CohortBadge } from "@/components/cohort-logo";
 import { InterestForm } from "@/components/interest-form";
 import { PageHero } from "@/components/page-hero";
 import { Rows, Split } from "@/components/section";
-import { site } from "@/content/site";
+import { interestFormEndpoint, site } from "@/content/site";
 import { trackNamed } from "@/content/tracks";
 import { orderedCohorts } from "@/lib/roster";
 
@@ -26,6 +26,7 @@ export default function Cohorts() {
   return (
     <>
       <PageHero
+        tone="day"
         title="Find your people."
         action={
           <>
@@ -40,7 +41,7 @@ export default function Cohorts() {
         more than one. No experience needed.
       </PageHero>
 
-      <section className="band rule border-t">
+      <section className="band bg-white text-black">
         <div className="shell">
           <h2 className="rise wide mb-12 text-heading lg:mb-16">Our four cohorts</h2>
           <ul className="rule grid border-t border-l md:grid-cols-2">
@@ -50,15 +51,16 @@ export default function Cohorts() {
               <li key={c.slug} className="rule border-r border-b">
                 <Link
                   href={`/cohorts/${c.slug}`}
-                  className="group flex h-full flex-col gap-10 p-6 transition-colors hover:bg-white/5 lg:p-10"
+                  className="group flex h-full flex-col gap-10 p-6 transition-colors hover:bg-mist lg:p-10"
                 >
                   <span className="flex items-start justify-between gap-6">
                     {track && <CohortBadge slug={track.slug} className="size-16 shrink-0" />}
                     <span className="mr-auto">
                       <span className="widen block text-[clamp(2rem,4vw,3.25rem)] leading-none">{c.name}</span>
-                      {c.isNew && (
-                        <span className="mt-4 inline-flex items-center gap-2 bg-scarlet px-2.5 py-1 text-sm font-semibold text-white">
-                          New this year
+                      {(c.isNew || c.formerly) && (
+                        <span className="mt-4 flex flex-wrap items-center gap-2 text-sm font-semibold">
+                          {c.isNew && <span className="bg-scarlet px-2.5 py-1 text-white">New this year</span>}
+                          {c.formerly && <span className="bg-blush px-2.5 py-1">Formerly {c.formerly}</span>}
                         </span>
                       )}
                     </span>
@@ -79,7 +81,7 @@ export default function Cohorts() {
         </div>
       </section>
 
-      <Split title="How joining works">
+      <Split title="How joining works" tone="mist">
         <Rows items={format} ordered />
       </Split>
 
@@ -88,7 +90,7 @@ export default function Cohorts() {
           Curious about a cohort? Tell us about yourself. It takes about five minutes, and we read every one.
         </p>
         <div className="bg-black p-6 text-white lg:p-10">
-          <InterestForm email={site.email} cohorts={orderedCohorts} />
+          <InterestForm endpoint={interestFormEndpoint} cohorts={orderedCohorts} />
         </div>
       </Split>
     </>

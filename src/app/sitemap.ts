@@ -7,7 +7,7 @@ import { siteUrl } from "@/lib/url";
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "",
-    ...navigation.map((n) => n.href),
+    ...navigation.map((n) => n.href).filter((href) => href !== "/"),
     ...secondaryNavigation.map((n) => n.href),
     "/join",
     ...cohorts.map((c) => `/cohorts/${c.slug}`),

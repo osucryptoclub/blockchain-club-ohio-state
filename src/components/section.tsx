@@ -6,6 +6,7 @@ const tones = {
   black: "bg-black text-white",
   scarlet: "bg-scarlet text-white",
   paper: "bg-white text-black",
+  mist: "bg-mist text-black",
 };
 
 /** Two-column section: heading on the left, content on the right. */

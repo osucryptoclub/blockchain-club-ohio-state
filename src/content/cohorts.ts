@@ -44,6 +44,8 @@ export type Cohort = {
   focus: string[];
   /** Marks a cohort that is just getting started. */
   isNew?: boolean;
+  /** The cohort’s old name, if it was renamed. */
+  formerly?: string;
   teams?: { name: string; focus: string }[];
   /** What the cohort has done so far. */
   done?: Highlight[];
@@ -76,7 +78,7 @@ export const cohorts: Cohort[] = [
         text: "A daily archive of trusted sources for member research. Collectors pull from approved feeds into one database, tagged by topic, with a reader for browsing and search.",
         links: [{ label: "GitHub", url: "https://github.com/osucryptoclub/research-pipeline" }],
       },
-      // Add each hackathon here with its demo video and repository, e.g.
+      // TODO(content): add each hackathon here with its demo video and repository, e.g.
       // { title: "Hackathon name, Month Year", text: "What the team built.", links: [
       //   { label: "Demo on YouTube", url: "https://youtube.com/..." },
       //   { label: "GitHub", url: "https://github.com/..." },
@@ -86,7 +88,7 @@ export const cohorts: Cohort[] = [
       { title: "Hackathons", text: "Club teams entering student and industry hackathons, with practice builds beforehand." },
       { title: "New projects", text: "Fresh team projects open to new members, from on-chain apps to tools the club runs on." },
       { title: "Conferences", text: "Trips to blockchain conferences to meet builders and see what other schools are making." },
-      { title: "Workshops", text: "Hands-on sessions on smart contracts, wallets, and shipping a full app end to end." },
+      { title: "Workshops and speakers", text: "Hands-on sessions on smart contracts and wallets, plus engineers sharing how they ship." },
     ],
   },
   {
@@ -101,6 +103,8 @@ export const cohorts: Cohort[] = [
       "Nothing here is financial advice. The goal is to learn to think clearly about risk and evidence, which helps whatever you end up doing.",
     ],
     focus: ["Market structure", "Token research", "Risk", "Portfolio theory"],
+    // TODO(content): pitches, theses, and competitions so far, e.g.
+    // done: [{ title: "Pitch night: <asset>", text: "What was argued.", links: [{ label: "Slides", url: "https://..." }] }],
     ahead: [
       { title: "Pitch nights", text: "Members present an investment thesis and the group asks the hard questions." },
       { title: "Market updates", text: "Short, regular recaps of what moved in crypto markets and why." },
@@ -120,10 +124,12 @@ export const cohorts: Cohort[] = [
       "Every write-up is reviewed by other members before it goes out, so you get honest feedback and get better at explaining hard ideas simply.",
     ],
     focus: ["Protocol deep dives", "Paper reading", "On-chain data", "Writing and presenting"],
+    // TODO(content): reports and write-ups so far, e.g.
+    // done: [{ title: "Report title", text: "What we found.", links: [{ label: "Read the report", url: "https://..." }] }],
     ahead: [
       { title: "Published reports", text: "Member write-ups on protocols and trends, posted for the club and the public." },
       { title: "Paper club", text: "A regular, relaxed session reading one paper together and talking it through." },
-      { title: "Presentations", text: "Research members sharing their findings at general body meetings." },
+      { title: "Talks and speakers", text: "Members presenting findings at general body meetings, and researchers visiting to share theirs." },
       { title: "Conferences", text: "Bringing our work to student blockchain conferences and research events." },
     ],
   },
@@ -133,13 +139,16 @@ export const cohorts: Cohort[] = [
     term: "Fall 2026",
     status: "active",
     isNew: true,
+    formerly: "Marketing",
     summary:
-      "Our newest cohort. Growth helps the club reach more students: social media, content, events, and partnerships. Founding members shape how it works.",
+      "The Growth Team, formerly Marketing, is just getting started. Help shape how the club reaches more students through social media, content, events, and partnerships.",
     intro: [
-      "Growth is brand new, and we are building it right now. It used to be the marketing team. Now it is a full cohort focused on getting more Ohio State students involved in the club.",
+      "We’re just getting started, and we want you to help shape it. The Growth Team used to be Marketing. Now it is a full cohort focused on getting more Ohio State students involved in the club.",
       "Members run our social media, make content, help plan events, and work with partners and sponsors. Because the cohort is just starting, the people who join now get to decide how it runs.",
     ],
     focus: ["Social media", "Content and design", "Events", "Partnerships"],
+    // TODO(content): campaigns as they happen, e.g.
+    // done: [{ title: "Campaign name", text: "What it did.", links: [{ label: "Instagram", url: "https://..." }] }],
     ahead: [
       { title: "Founding the cohort", text: "Setting up how Growth works, with founding members leading the way." },
       { title: "Social media and content", text: "Running our Instagram and LinkedIn, with photos, videos, and recaps of every event." },

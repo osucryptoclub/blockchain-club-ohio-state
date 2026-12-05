@@ -24,10 +24,10 @@ export default function GeneralBody() {
   const photo = photos.rooftop;
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-black text-white">
+      <section className="relative isolate overflow-hidden bg-mist text-black">
         <div className="shell grid gap-12 pt-20 pb-20 lg:grid-cols-12 lg:items-end lg:pt-28 lg:pb-28">
           <div className="lg:col-span-7">
-            <p className="enter flex items-center gap-3 font-mono text-sm tracking-wider text-gray-400 uppercase">
+            <p className="enter flex items-center gap-3 font-mono text-sm tracking-wider uppercase opacity-70">
               <span aria-hidden="true" className="size-2 bg-scarlet" />
               Open to everyone
             </p>
@@ -63,7 +63,7 @@ export default function GeneralBody() {
         </div>
       </section>
 
-      <section className="band rule border-t">
+      <section className="band bg-white text-black">
         <div className="shell">
           <h2 className="rise wide mb-12 max-w-[18ch] text-heading lg:mb-16">What we do together.</h2>
           <Cells items={offerings} columns={4} />
@@ -101,7 +101,7 @@ export default function GeneralBody() {
         </div>
       </Split>
 
-      <section className="band rule border-t">
+      <section className="band bg-mist text-black">
         <div className="shell flex flex-wrap items-end justify-between gap-8">
           <h2 className="rise wide max-w-[20ch] text-heading">See what you’ve been missing.</h2>
           <TextLink href="/general-body/events">Photos from our events</TextLink>

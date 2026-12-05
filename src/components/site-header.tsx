@@ -92,6 +92,17 @@ export function SiteHeader() {
               </Link>
               {menu === "cohorts" && (
                 <ul className="-mt-1 pb-3.5">
+                  <li>
+                    <Link
+                      href="/cohorts"
+                      onClick={close}
+                      aria-current={pathname === "/cohorts" ? "page" : undefined}
+                      className="flex items-center gap-3 py-1.5 pl-1 text-lg aria-[current=page]:underline aria-[current=page]:underline-offset-4"
+                    >
+                      <span aria-hidden="true" className="size-2 bg-white" />
+                      Overview
+                    </Link>
+                  </li>
                   {orderedCohorts.map((c) => (
                     <li key={c.slug}>
                       <Link
