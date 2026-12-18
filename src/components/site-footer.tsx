@@ -27,7 +27,7 @@ const icons: Record<Social["id"], ReactNode> = {
 };
 
 const columns = [
-  { title: "Cohorts", links: cohorts.map((c) => ({ href: `/cohorts#${c.slug}`, label: c.name })) },
+  { title: "Cohorts", links: cohorts.map((c) => ({ href: `/cohorts/${c.slug}`, label: c.name })) },
   {
     title: "Club",
     links: [

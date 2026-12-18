@@ -157,7 +157,7 @@ function WhatWeDo() {
                     </li>
                   ))}
                 </ul>
-                <Link href={`/cohorts#${c.slug}`} className="btn btn-outline">
+                <Link href={`/cohorts/${c.slug}`} className="btn btn-outline">
                   Explore
                   <Arrow />
                 </Link>
