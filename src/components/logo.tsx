@@ -1,7 +1,10 @@
 import Image from "next/image";
-import logo from "@/assets/club-logo.png";
+import logo from "@/assets/club-logo.webp";
 
-/** The club's logo: the block O with a bitcoin. Transparent background. */
+/**
+ * The club's badge: the buckeye leaf and bitcoin with "The Blockchain Club".
+ * Transparent outside the circle. Full-size master: src/assets/club-logo-full.png.
+ */
 export function Seal({ className = "", sizes, eager = false }: { className?: string; sizes: string; eager?: boolean }) {
   return (
     <span className={`block shrink-0 ${className}`}>
