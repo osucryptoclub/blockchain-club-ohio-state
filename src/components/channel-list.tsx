@@ -1,36 +1,41 @@
 import { ArrowUpRight } from "lucide-react";
+import { ChannelIcon } from "@/components/channel-icon";
 import { site } from "@/content/site";
 
-const row = "grid gap-x-8 gap-y-1 py-6 sm:grid-cols-[8.5rem_minmax(0,1fr)_auto] sm:items-baseline";
+const row = "grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-x-5 gap-y-1 py-5";
 
 /** Every club channel. Open ones are links; the rest say they are coming. */
 export function ChannelList() {
   return (
-    <ul className="rule border-t">
+    <ul className="border-t border-white/10">
       {site.channels.map((c) => {
         const body = (
           <>
-            <span className="wide text-subhead">{c.label}</span>
-            <span>{c.purpose}</span>
+            <span
+              aria-hidden="true"
+              className="grid size-10 place-items-center border border-white/15 transition-colors group-hover:border-scarlet group-hover:bg-scarlet"
+            >
+              <ChannelIcon id={c.id} size={16} />
+            </span>
+            <span>
+              <span className="block font-semibold">{c.label}</span>
+              <span className="block text-sm text-gray-400">{c.purpose}</span>
+            </span>
           </>
         );
         return (
-          <li key={c.id} className="rule border-b">
+          <li key={c.id} className="border-b border-white/10">
             {c.url ? (
-              <a
-                href={c.url}
-                rel="noopener"
-                className={`block-fill transition-colors [--bleed:1rem] [--fill:var(--color-white)] hover:text-black focus-visible:text-black ${row}`}
-              >
+              <a href={c.url} rel="noopener" className={`group transition-colors hover:bg-white/[0.03] ${row}`}>
                 {body}
-                <span className="inline-flex items-center gap-1.5 font-semibold">
-                  Open <ArrowUpRight size={16} aria-hidden="true" />
+                <span className="meta inline-flex items-center gap-1.5 text-gray-200 group-hover:text-white">
+                  Open <ArrowUpRight size={14} aria-hidden="true" />
                 </span>
               </a>
             ) : (
-              <div className={row}>
+              <div className={`opacity-60 ${row}`}>
                 {body}
-                <span className="text-sm">Coming soon</span>
+                <span className="meta">Coming soon</span>
               </div>
             )}
           </li>

@@ -13,5 +13,5 @@ export function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const cohort = getCohort((await params).slug);
   const track = cohort && trackNamed(cohort.name);
-  return socialImage(cohort?.name ?? "Cohorts", cohort?.term ?? "", track?.slug);
+  return socialImage(cohort?.name ?? "Cohorts", cohort?.term ?? "", track?.slug, { eyebrow: "Cohort" });
 }

@@ -33,7 +33,7 @@ Photos go in `public/team/` (square, 600px or larger, face in the upper half). A
 Strip location data and blur name badges first. Only use photos people agreed to.
 
 - [ ] **Side-event photos from Jack** for `/general-body/events` (the `eventGallery` list). It reuses the existing club photos until new ones arrive.
-- [ ] Optional: a stronger home page hero photo. The collage uses `meeting`, `members`, and `rooftop`.
+- [ ] Optional: a stronger home page hero photo (landscape, 1920px wide). The hero uses `meeting`; each cohort row could also use a photo of that cohort at work once one exists.
 
 ## Optional
 

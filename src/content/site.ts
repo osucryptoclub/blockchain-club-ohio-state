@@ -36,9 +36,9 @@ type Site = {
 
 export const site: Site = {
   name: "Blockchain Club at Ohio State",
-  tagline: "A welcoming community for anyone curious about crypto.",
+  tagline: "Ohio State’s student club for blockchain and crypto.",
   description:
-    "A friendly, student-run community at Ohio State where anyone can learn about blockchain and crypto, meet great people, and grow together. No experience needed.",
+    "Ohio State’s student club for blockchain and crypto. Learn the fundamentals, hear from people working in the industry, and build real projects in one of four cohorts. Any major, any year, no experience needed.",
   // TODO(content): the club’s crypto club email. Turns on the interest form. See TODO-content.md.
   email: null,
   registration: "unconfirmed",
@@ -88,11 +88,12 @@ export function channel(id: Channel["id"]): Channel {
  * every cohort in src/content/cohorts.ts, so new cohorts appear on their own.
  */
 export const navigation: { href: string; label: string; menu?: "cohorts" }[] = [
-  { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/cohorts", label: "Cohorts", menu: "cohorts" },
-  { href: "/team", label: "Team" },
   { href: "/general-body", label: "General Body" },
+  { href: "/events", label: "Events" },
+  { href: "/team", label: "Team" },
+  { href: "/sponsors", label: "Partners" },
 ];
 
 /** Pages linked from the footer but not the main menu. */
@@ -101,9 +102,7 @@ export const secondaryNavigation = [
   { href: "/find-your-cohort", label: "Find Your Cohort" },
   { href: "/labs", label: "Labs" },
   { href: "/projects", label: "Projects" },
-  { href: "/events", label: "Events" },
   { href: "/what-we-do", label: "What We Do" },
-  { href: "/sponsors", label: "Sponsors" },
   { href: "/contact", label: "Contact" },
   { href: "/brand", label: "Brand" },
 ];

@@ -1,38 +1,60 @@
 import type { CSSProperties, ReactNode } from "react";
-import { OvalStatic } from "@/components/oval-static";
+import { Mark } from "@/components/logo";
+import { Eyebrow } from "@/components/section";
 
-type Props = { title: string; children: ReactNode; action?: ReactNode; tone?: "night" | "day" };
-
-const grounds = {
-  night: {
-    section: "bg-black text-white",
-    glow: "bg-[radial-gradient(58rem_25rem_at_80%_100%,#bb0000,#5c0000_42%,transparent_76%)] max-lg:bg-[radial-gradient(34rem_15rem_at_70%_100%,#bb0000,#5c0000_42%,transparent_76%)]",
-    oval: "text-white/55",
-    title: "metal",
-  },
-  day: {
-    section: "bg-mist text-black",
-    glow: "bg-[radial-gradient(58rem_25rem_at_80%_100%,#f4c9c5,#f9e3e1_45%,transparent_78%)] max-lg:bg-[radial-gradient(34rem_15rem_at_70%_100%,#f4c9c5,#f9e3e1_45%,transparent_78%)]",
-    oval: "text-scarlet/35",
-    title: "",
-  },
+type Props = {
+  title: string;
+  /** The last words of the title, set in scarlet. */
+  accent?: string;
+  eyebrow?: string;
+  children: ReactNode;
+  action?: ReactNode;
+  /** Content for the right-hand column, such as a photo. */
+  aside?: ReactNode;
+  /** Kept for older pages; every hero now shares one ground. */
+  tone?: "night" | "day";
 };
 
-/** Opener shared by every inner page. `day` is the light version for the welcoming pages. */
-export function PageHero({ title, children, action, tone = "night" }: Props) {
-  const g = grounds[tone];
+const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
+
+/** Opener shared by every inner page. */
+export function PageHero({ title, accent, eyebrow, children, action, aside }: Props) {
   return (
-    <section className={`relative isolate overflow-hidden ${g.section}`}>
-      <div aria-hidden="true" className={`absolute inset-0 -z-10 ${g.glow}`} />
-      <OvalStatic className={`absolute -right-48 -bottom-[19rem] -z-10 size-[40rem] lg:-right-24 lg:-bottom-[26rem] lg:size-[62rem] ${g.oval}`} />
-      <div className="shell flex flex-col justify-end pt-24 pb-64 lg:min-h-[min(44rem,calc(100svh-9rem))] lg:pt-36 lg:pb-28">
-        <h1 className={`enter wide max-w-[14ch] text-title ${g.title}`}>{title}</h1>
-        <p className="enter mt-8 max-w-[44ch] text-lead" style={{ "--delay": "120ms" } as CSSProperties}>
-          {children}
-        </p>
-        {action && (
-          <div className="enter mt-10 flex flex-wrap gap-4" style={{ "--delay": "220ms" } as CSSProperties}>
-            {action}
+    <section className="relative isolate overflow-hidden border-b border-white/10">
+      <div aria-hidden="true" className="grid-ground absolute inset-0 -z-10" />
+      <div
+        aria-hidden="true"
+        className="absolute -top-40 -left-40 -z-10 size-[42rem] bg-[radial-gradient(circle,rgb(187_0_0/0.16),transparent_65%)]"
+      />
+      {!aside && (
+        <Mark className="pointer-events-none absolute top-1/2 right-[-6rem] -z-10 hidden w-[44rem] -translate-y-1/2 text-white/[0.035] lg:block xl:right-[max(-6rem,calc((100vw-82rem)/2-4rem))]" />
+      )}
+      <div
+        className={`shell grid gap-12 pt-20 pb-16 lg:pt-28 lg:pb-24 ${aside ? "lg:grid-cols-12 lg:items-end lg:gap-16" : ""}`}
+      >
+        <div className={aside ? "lg:col-span-7" : ""}>
+          {eyebrow && <Eyebrow className="enter mb-6">{eyebrow}</Eyebrow>}
+          <h1 className="enter display max-w-[16ch] text-title" style={delay(60)}>
+            {title}
+            {accent && (
+              <>
+                {" "}
+                <span className="text-scarlet">{accent}</span>
+              </>
+            )}
+          </h1>
+          <div className="enter mt-8 max-w-[52ch] text-lead text-gray-200" style={delay(140)}>
+            {children}
+          </div>
+          {action && (
+            <div className="enter mt-10 flex flex-wrap gap-3" style={delay(220)}>
+              {action}
+            </div>
+          )}
+        </div>
+        {aside && (
+          <div className="enter lg:col-span-5" style={delay(200)}>
+            {aside}
           </div>
         )}
       </div>

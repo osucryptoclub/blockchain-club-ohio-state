@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, IBM_Plex_Mono } from "next/font/google";
+import { Archivo, IBM_Plex_Mono, Inter } from "next/font/google";
 import { ViewTransition } from "react";
-import { CardLight } from "@/components/card-light";
-import { Intro } from "@/components/intro/intro";
-import { IntroScript } from "@/components/intro/intro-script";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -17,9 +14,14 @@ const archivo = Archivo({
   variable: "--font-archivo",
 });
 
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
+
 const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500"],
   variable: "--font-plex-mono",
   preload: false,
 });
@@ -37,21 +39,16 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#0b0b0d", colorScheme: "dark" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      suppressHydrationWarning
-      className={`${archivo.variable} ${plexMono.variable}`}
+      className={`${archivo.variable} ${inter.variable} ${plexMono.variable}`}
     >
-      <head>
-        <IntroScript />
-      </head>
       <body>
-        <Intro />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-white focus:px-4 focus:py-3 focus:text-black"
@@ -65,7 +62,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </ViewTransition>
         </main>
         <SiteFooter />
-        <CardLight />
         <JsonLd
           data={{
             "@context": "https://schema.org",

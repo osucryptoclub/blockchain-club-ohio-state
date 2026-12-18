@@ -10,8 +10,9 @@ export const metadata: Metadata = {
 export default function Thanks() {
   return (
     <PageHero
-      tone="day"
-      title="Thanks! We got it."
+      eyebrow="Interest form received"
+      title="Thanks!"
+      accent="We got it."
       action={
         <>
           <Action href="/general-body">Join the general body</Action>

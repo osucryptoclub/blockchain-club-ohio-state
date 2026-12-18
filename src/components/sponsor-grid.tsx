@@ -1,49 +1,52 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Sponsor } from "@/content/sponsors";
+import { withBasePath } from "@/lib/url";
 
 /**
- * Sponsors as equal tiles in a hairline grid. A logo is shown when one is
- * provided (with the name beside it when the logo is only a symbol);
- * otherwise the name is set as a wordmark. The last cell invites the
- * next partner, so the grid never looks finished.
+ * Confirmed sponsors as logo tiles: the logo on a light plate, in grayscale
+ * until hovered, with a line about the organization beneath. The last tile
+ * invites the next partner.
  */
 export function SponsorGrid({ sponsors, invite = true }: { sponsors: Sponsor[]; invite?: boolean }) {
   return (
-    <ul className="rule grid border-t border-l sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {sponsors.map((s) => (
-        <li key={s.name} className="rule border-r border-b">
+        <li key={s.name}>
           <a
             href={s.url}
             rel="noopener sponsored"
-            className="group relative flex h-full min-h-64 flex-col justify-between gap-10 p-6 transition-colors duration-300 hover:bg-current/5 lg:p-8"
+            className="group flex h-full flex-col border border-white/10 bg-coal transition-colors duration-300 hover:border-white/25"
           >
-            <span className="flex min-h-16 items-center">
+            <span className="grid h-40 place-items-center bg-paper px-8 text-ink">
               {s.logo && s.markOnly ? (
-                <span className="flex items-center gap-4">
-                  <Image src={s.logo} alt="" width={56} height={56} unoptimized className="size-12 shrink-0" />
-                  <span className="wide text-cell">{s.name}</span>
+                <span className="flex items-center gap-3 grayscale transition duration-300 group-hover:grayscale-0">
+                  <Image src={withBasePath(s.logo)} alt="" width={44} height={44} unoptimized className="size-11 shrink-0" />
+                  <span className="display text-xl leading-[0.95]">{s.name}</span>
                 </span>
               ) : s.logo ? (
                 <Image
-                  src={s.logo}
+                  src={withBasePath(s.logo)}
                   alt={s.name}
                   width={280}
                   height={96}
                   unoptimized
-                  className="h-10 w-auto max-w-full object-contain"
+                  className="h-9 w-auto max-w-full object-contain opacity-80 transition-opacity group-hover:opacity-100"
                 />
               ) : (
-                <span className="wide text-cell">{s.name}</span>
+                <span className="display text-xl">{s.name}</span>
               )}
             </span>
-            <span className="flex items-end justify-between gap-6">
-              <span className="max-w-[34ch] opacity-75">{s.about}</span>
+            <span className="flex flex-1 items-end justify-between gap-6 p-5 lg:p-6">
+              <span>
+                <span className="block font-semibold">{s.name}</span>
+                <span className="mt-1 block text-sm text-gray-400">{s.about}</span>
+              </span>
               <ArrowUpRight
-                size={20}
+                size={18}
                 aria-hidden="true"
-                className="shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="shrink-0 text-gray-400 transition duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
               />
             </span>
             <span className="sr-only"> (opens {s.name}’s website)</span>
@@ -51,18 +54,19 @@ export function SponsorGrid({ sponsors, invite = true }: { sponsors: Sponsor[]; 
         </li>
       ))}
       {invite && (
-        <li className="rule border-r border-b">
+        <li>
           <Link
             href="/contact"
-            className="group flex h-full min-h-64 flex-col justify-between gap-10 p-6 lg:p-8"
+            className="group flex h-full min-h-60 flex-col justify-between border border-dashed border-white/20 p-5 transition-colors duration-300 hover:border-scarlet lg:p-6"
           >
-            <span
-              aria-hidden="true"
-              className="size-3 origin-top-left bg-scarlet transition-transform duration-500 ease-block group-hover:scale-[2.5]"
-            />
+            <span className="grid size-10 place-items-center border border-white/20 transition-colors group-hover:border-scarlet group-hover:bg-scarlet">
+              <Plus size={18} aria-hidden="true" />
+            </span>
             <span>
-              <span className="wide block text-cell">Your organization</span>
-              <span className="mt-2 block opacity-75">Support the next cohort. Start a conversation.</span>
+              <span className="block font-semibold">Your organization</span>
+              <span className="mt-1 block text-sm text-gray-400">
+                Support students learning and building in this field. Start a conversation.
+              </span>
             </span>
           </Link>
         </li>

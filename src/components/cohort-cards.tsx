@@ -19,7 +19,7 @@ export function CohortCards() {
       {tracks.map(({ slug, name, description, keywords }, i) => (
         <li key={slug} className="rise">
           <Link
-            href={`/cohorts#${slug}`}
+            href={`/cohorts/${slug}`}
             data-tilt=""
             className={`cohort group relative isolate flex h-full min-h-[34rem] flex-col overflow-hidden border border-white/12 p-6 transition-colors duration-300 hover:border-white/50 focus-visible:border-white/50 lg:p-9 ${cohortGrounds[slug]}`}
           >

@@ -1,5 +1,5 @@
 /**
- * Club photographs and the order they appear in the introduction.
+ * Club photographs, used across the site and in the event gallery.
  *
  * To add one, put two copies in src/assets/photos/: `name.webp` (up to 1920px
  * wide) and `name-sm.webp` (900px wide). Strip location data, and blur name
@@ -99,64 +99,6 @@ export const photos = {
 } satisfies Record<string, Photo>;
 
 export type PhotoId = keyof typeof photos;
-
-/** `rect` is left, top, width, height as fractions of the screen. */
-export type Tile = { photo: PhotoId; rect: [number, number, number, number]; drift: [number, number] };
-
-export type Scene = { word: string; align?: "right"; caption?: string; wide: Tile[]; tall: Tile[] };
-
-/** The photographic part of the introduction. The last scene holds the button. */
-export const scenes: Scene[] = [
-  {
-    word: "Learn.",
-    wide: [
-      { photo: "meeting", rect: [0.05, 0.1, 0.5, 0.6], drift: [-0.02, 0] },
-      { photo: "members", rect: [0.47, 0.36, 0.48, 0.47], drift: [0.02, -0.01] },
-    ],
-    tall: [
-      { photo: "meeting", rect: [0, 0.13, 1, 0.34], drift: [-0.02, 0] },
-      { photo: "members", rect: [0, 0.48, 1, 0.28], drift: [0.02, 0] },
-    ],
-  },
-  {
-    word: "Belong.",
-    wide: [
-      { photo: "classroom", rect: [0.05, 0.1, 0.5, 0.62], drift: [-0.02, 0] },
-      { photo: "clubRoom", rect: [0.47, 0.36, 0.48, 0.47], drift: [0.02, -0.01] },
-    ],
-    tall: [
-      { photo: "classroom", rect: [0, 0.14, 1, 0.3], drift: [-0.02, 0] },
-      { photo: "clubRoom", rect: [0, 0.45, 1, 0.28], drift: [0.02, 0] },
-    ],
-  },
-  {
-    word: "Connect.",
-    align: "right",
-    wide: [
-      { photo: "rareEvo", rect: [0, 0, 0.47, 1], drift: [0, -0.02] },
-      { photo: "rooftop", rect: [0.47, 0, 0.53, 1], drift: [0, 0.02] },
-    ],
-    tall: [{ photo: "rareEvo", rect: [0, 0.1, 1, 0.62], drift: [0, -0.02] }],
-  },
-  {
-    word: "Show up.",
-    caption: "Austin, Texas",
-    wide: [{ photo: "austinNight", rect: [0, 0, 1, 1], drift: [0.02, 0] }],
-    tall: [{ photo: "austinNight", rect: [0, 0.2, 1, 0.4], drift: [0.02, 0] }],
-  },
-  {
-    word: "Together.",
-    caption: "University Blockchain Conference",
-    wide: [{ photo: "conferenceGroup", rect: [0, 0, 1, 1], drift: [0, -0.02] }],
-    tall: [{ photo: "conferenceGroup", rect: [0, 0.22, 1, 0.38], drift: [0.01, 0] }],
-  },
-  {
-    word: "Build what comes next.",
-    caption: "University Blockchain Conference, UT Austin, November 2026",
-    wide: [{ photo: "conferenceStage", rect: [0, 0, 1, 1], drift: [-0.02, 0] }],
-    tall: [{ photo: "conferenceStage", rect: [0, 0.1, 1, 0.46], drift: [-0.02, 0] }],
-  },
-];
 
 /**
  * The General Body event photos page, in order. Add a photo above (two copies

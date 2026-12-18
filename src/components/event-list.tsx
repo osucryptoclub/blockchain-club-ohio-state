@@ -3,36 +3,37 @@ import { Cells } from "@/components/section";
 import { eventTypes, type ClubEvent } from "@/content/events";
 import { eventDay, eventMonth, eventWhen } from "@/lib/events";
 
+/** Events as ruled rows: the date block, what it is, where and when, and a link. */
 export function EventList({ events }: { events: ClubEvent[] }) {
   return (
-    <ul className="rule grid border-t border-l md:grid-cols-2 xl:grid-cols-3">
+    <ul className="border-t border-white/10">
       {events.map((event) => (
         <li
           key={event.slug}
           id={event.slug}
-          className="rule flex flex-col border-r border-b p-6 transition-colors duration-300 hover:bg-current/5 lg:p-8"
+          className="group grid gap-6 border-b border-white/10 py-8 transition-colors sm:grid-cols-[7rem_minmax(0,1fr)] lg:grid-cols-[8rem_minmax(0,1fr)_16rem] lg:gap-10"
         >
-          <div className="flex items-start justify-between gap-4">
-            <p aria-hidden="true">
-              <span className="wide block text-6xl leading-none">{eventDay(event)}</span>
-              <span className="mt-2 block font-semibold">{eventMonth(event)}</span>
-            </p>
-            <p className="border border-current/40 px-2.5 py-1 text-sm font-medium">
-              {eventTypes[event.type].singular}
-            </p>
-          </div>
-          <h3 className="wide mt-12 text-cell">{event.title}</h3>
-          <p className="mt-3 font-medium">
-            <time dateTime={event.start}>{eventWhen(event)}</time>
-            <span className="block">{event.location}</span>
-            {event.speaker && <span className="block">{event.speaker}</span>}
+          <p aria-hidden="true" className="flex w-24 flex-col border-t-2 border-scarlet pt-3">
+            <span className="meta text-scarlet-light">{eventMonth(event)}</span>
+            <span className="display mt-1 text-5xl leading-none">{eventDay(event)}</span>
           </p>
-          <p className="muted mt-3 mb-6">{event.summary}</p>
-          {event.url && (
-            <p className="mt-auto">
-              <TextLink href={event.url}>Event details</TextLink>
+          <div>
+            <p className="meta">{eventTypes[event.type].singular}</p>
+            <h3 className="wide mt-3 text-cell">{event.title}</h3>
+            <p className="mt-3 max-w-[60ch] text-gray-400">{event.summary}</p>
+          </div>
+          <div className="text-sm sm:col-start-2 lg:col-start-auto">
+            <p className="font-medium text-gray-200">
+              <time dateTime={event.start}>{eventWhen(event)}</time>
             </p>
-          )}
+            <p className="mt-1 text-gray-400">{event.location}</p>
+            {event.speaker && <p className="mt-1 text-gray-400">{event.speaker}</p>}
+            {event.url && (
+              <p className="mt-4">
+                <TextLink href={event.url}>Details</TextLink>
+              </p>
+            )}
+          </div>
         </li>
       ))}
     </ul>

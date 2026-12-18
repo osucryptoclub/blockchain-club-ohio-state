@@ -54,24 +54,24 @@ export function CohortsMenu({ label }: { label: string }) {
         aria-controls={panel}
         onClick={() => setOpen((o) => !o)}
         data-current={current || undefined}
-        className="group relative flex cursor-pointer items-center gap-1.5 py-2 text-[0.9375rem] font-medium text-white/80 transition-colors hover:text-white data-current:text-white"
+        className="group relative flex cursor-pointer items-center gap-1.5 py-2 text-[0.75rem] font-semibold tracking-[0.12em] text-gray-400 uppercase transition-colors hover:text-white data-current:text-white"
       >
         {label}
         <ChevronDown
-          size={15}
+          size={13}
           aria-hidden="true"
           className={`transition-transform duration-300 ease-block ${open ? "rotate-180" : ""}`}
         />
         <span
           aria-hidden="true"
-          className="absolute bottom-0 left-0 h-1 w-full origin-left scale-x-0 bg-scarlet transition-transform duration-300 ease-block group-hover:scale-x-100 group-data-current:scale-x-100"
+          className="absolute -bottom-px left-0 h-0.5 w-full origin-left scale-x-0 bg-scarlet transition-transform duration-300 ease-block group-hover:scale-x-100 group-data-current:scale-x-100"
         />
       </button>
 
       {/* The padding bridges the gap so the pointer can travel into the panel. */}
-      <div id={panel} hidden={!open} className="absolute top-full left-1/2 w-[25rem] -translate-x-1/2 pt-5">
-        <div className="menu-panel border border-white/15 bg-coal/95 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.9)] backdrop-blur-xl">
-          <p className="border-b border-white/10 px-5 pt-4 pb-3 font-mono text-xs tracking-wider text-gray-400 uppercase">
+      <div id={panel} hidden={!open} className="absolute top-full left-1/2 w-[26rem] -translate-x-1/2 pt-6">
+        <div className="menu-panel border border-white/10 border-t-scarlet bg-coal/95 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.9)] backdrop-blur-xl">
+          <p className="eyebrow border-b border-white/10 px-5 pt-4 pb-3">
             Cohorts
           </p>
           <Link
@@ -100,7 +100,7 @@ export function CohortsMenu({ label }: { label: string }) {
                   <span>
                     <span className="flex items-center gap-2.5 font-semibold">
                       {c.name}
-                      {c.isNew && <span className="bg-scarlet px-1.5 py-0.5 text-xs font-semibold">New</span>}
+                      {c.isNew && <span className="meta bg-scarlet px-1.5 py-0.5 text-white">New</span>}
                     </span>
                     <span className="mt-1 block text-sm text-gray-400">{c.focus.slice(0, 2).join(" · ")}</span>
                   </span>

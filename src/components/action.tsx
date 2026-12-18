@@ -3,32 +3,37 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 const variants = {
-  /** On black or white grounds. */
-  primary: "bg-scarlet text-white [--fill:var(--color-white)] hover:text-black focus-visible:text-black",
-  /** On scarlet grounds. */
-  inverse: "bg-white text-black [--fill:var(--color-black)] hover:text-white focus-visible:text-white",
-  outline: "border border-current/40 [--fill:color-mix(in_srgb,currentColor_14%,transparent)]",
+  /** Scarlet fill: the one primary action in a view. */
+  primary:
+    "border-scarlet bg-scarlet text-white hover:border-scarlet-dark hover:bg-scarlet-dark focus-visible:bg-scarlet-dark",
+  /** White fill, for scarlet grounds. */
+  inverse: "border-white bg-white text-black hover:bg-gray-200 hover:border-gray-200",
+  /** Hairline outline that turns scarlet on hover. */
+  outline: "border-white/25 text-white hover:border-scarlet-light hover:bg-white/[0.04]",
 };
 
 type Props = {
   href: string;
   children: ReactNode;
   variant?: keyof typeof variants;
+  size?: "md" | "sm";
 };
 
 const isExternal = (href: string) => href.startsWith("http");
 
-export function Action({ href, children, variant = "primary" }: Props) {
+/** A square button. Arrows point out of the site for external links. */
+export function Action({ href, children, variant = "primary", size = "md" }: Props) {
   const external = isExternal(href);
   const Icon = external ? ArrowUpRight : ArrowRight;
-  const className = `block-fill group inline-flex min-h-14 items-center gap-4 px-7 py-3 font-semibold transition-colors ${variants[variant]}`;
+  const sizing = size === "sm" ? "min-h-10 px-4 text-[0.75rem]" : "min-h-12 px-6 text-[0.8125rem]";
+  const className = `group inline-flex items-center gap-3 border font-semibold tracking-[0.08em] uppercase transition-colors duration-200 ${sizing} ${variants[variant]}`;
   const body = (
     <>
       {children}
       <Icon
-        size={18}
+        size={16}
         aria-hidden="true"
-        className="shrink-0 transition-transform duration-300 group-hover:translate-x-1"
+        className="shrink-0 transition-transform duration-300 ease-block group-hover:translate-x-0.5"
       />
     </>
   );
@@ -43,18 +48,20 @@ export function Action({ href, children, variant = "primary" }: Props) {
   );
 }
 
-export function TextLink({ href, children }: Omit<Props, "variant">) {
-  const className = "link group inline-flex items-center gap-1.5 font-semibold";
-  const icon = "transition-transform duration-300 group-hover:translate-x-0.5";
+/** An inline arrow link for secondary actions. */
+export function TextLink({ href, children }: Omit<Props, "variant" | "size">) {
+  const className =
+    "group inline-flex items-center gap-2 text-[0.8125rem] font-semibold tracking-[0.08em] uppercase transition-colors hover:text-scarlet-light";
+  const icon = "transition-transform duration-300 ease-block group-hover:translate-x-0.5";
   return isExternal(href) ? (
     <a href={href} className={className} rel="noopener">
       {children}
-      <ArrowUpRight size={16} aria-hidden="true" className={icon} />
+      <ArrowUpRight size={15} aria-hidden="true" className={icon} />
     </a>
   ) : (
     <Link href={href} className={className}>
       {children}
-      <ArrowRight size={16} aria-hidden="true" className={icon} />
+      <ArrowRight size={15} aria-hidden="true" className={icon} />
     </Link>
   );
 }
