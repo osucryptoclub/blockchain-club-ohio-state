@@ -1,8 +1,9 @@
 /**
- * The cohorts, in the order they appear on the home page and /cohorts.
+ * The cohorts, in the order they appear in the Cohorts menu, on the home
+ * page, and on /cohorts. Each one gets its own page at /cohorts/<slug>.
  *
- * `description` is what the Cohorts page shows. `focus` and `highlights` are
- * the tags and three lines beside each cohort's photo on the home page.
+ * `description` opens the cohort's page and its card on /cohorts. `focus`
+ * and `highlights` are the tags and three lines beside its photo.
  */
 
 import type { PhotoId } from "./photos";
@@ -70,3 +71,8 @@ export const cohorts: Cohort[] = [
     photo: "clubRoom",
   },
 ];
+
+export const getCohort = (slug: string) => cohorts.find((c) => c.slug === slug);
+
+/** "01", "02", ... in menu order. */
+export const cohortNumber = (slug: string) => String(cohorts.findIndex((c) => c.slug === slug) + 1).padStart(2, "0");

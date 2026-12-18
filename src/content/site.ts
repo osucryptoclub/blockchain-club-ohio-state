@@ -39,8 +39,9 @@ export const socials: Social[] = [
 
 export const instagram = socials[0].url!;
 
-export const navigation = [
-  { href: "/cohorts", label: "Cohorts" },
+/** The main menu. `cohorts: true` adds a dropdown of every cohort. */
+export const navigation: { href: string; label: string; cohorts?: boolean }[] = [
+  { href: "/cohorts", label: "Cohorts", cohorts: true },
   { href: "/curriculum", label: "Curriculum" },
   { href: "/team", label: "Our Team" },
 ];
