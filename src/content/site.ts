@@ -1,110 +1,48 @@
 /**
- * Club-wide settings. This is the first file a new officer should read.
- *
- * Any link set to `null` renders as plain "coming soon" text, never as a
- * clickable link. Replace `null` with the real URL to turn it on everywhere.
+ * Club-wide settings. Any link set to `null` is left off the site until the
+ * real URL is added here.
  */
 
-export type Channel = {
-  id: "discord" | "groupme" | "linkedin" | "instagram" | "x" | "github";
+export type Social = {
+  id: "instagram" | "linkedin" | "x" | "discord" | "github";
   label: string;
-  /** What someone gets by following this link. */
-  purpose: string;
   url: string | null;
 };
 
-type Site = {
-  name: string;
-  tagline: string;
-  description: string;
-  /**
-   * The club inbox. Interest form submissions (with resumes) are delivered
-   * here. The form stays switched off until this is set. The first submission
-   * sends a one-time confirmation email from FormSubmit to this inbox: click
-   * the link in it, and every submission after that arrives normally.
-   */
-  email: string | null;
+export const site = {
+  name: "Blockchain Club at Ohio State",
+  /** The short name in the header. */
+  shortName: "Blockchain Club",
+  tagline: "A welcoming community for anyone curious about crypto.",
+  description:
+    "A friendly, student-run community at Ohio State where anyone can learn about blockchain and crypto, meet great people, and grow together. No experience needed.",
+  // TODO(content): the club's email. Adds a Contact button to the header once set.
+  email: null as string | null,
   /**
    * "unconfirmed": the footer says the club is student-run and not endorsed.
    * "registered": the footer shows Ohio State's required disclaimer for
-   * registered student organizations. Only switch this once the club's
-   * registration under its current name is confirmed and active.
+   * registered student organizations. Only switch once registration under the
+   * club's current name is confirmed and active.
    */
-  registration: "unconfirmed" | "registered";
-  channels: Channel[];
+  registration: "unconfirmed" as "unconfirmed" | "registered",
 };
 
-export const site: Site = {
-  name: "Blockchain Club at Ohio State",
-  tagline: "Ohio State’s student club for blockchain and crypto.",
-  description:
-    "Ohio State’s student club for blockchain and crypto. Learn the fundamentals, hear from people working in the industry, and build real projects in one of four cohorts. Any major, any year, no experience needed.",
-  // TODO(content): the club’s crypto club email. Turns on the interest form. See TODO-content.md.
-  email: null,
-  registration: "unconfirmed",
-  channels: [
-    {
-      id: "discord",
-      label: "Discord",
-      purpose: "Day-to-day conversation, project channels, and help",
-      url: null,
-    },
-    {
-      id: "groupme",
-      label: "GroupMe",
-      purpose: "The general body chat: events, announcements, and reminders",
-      url: null,
-    },
-    {
-      id: "github",
-      label: "GitHub",
-      purpose: "Code, issues, and open pull requests",
-      url: "https://github.com/osucryptoclub",
-    },
-    {
-      id: "linkedin",
-      label: "LinkedIn",
-      purpose: "Professional updates for members and partners",
-      url: "https://www.linkedin.com/company/blockchain-club-at-ohio-state/",
-    },
-    {
-      id: "instagram",
-      label: "Instagram",
-      purpose: "Photos and event announcements",
-      url: "https://www.instagram.com/blockchainclub_ohiostate/",
-    },
-    { id: "x", label: "X", purpose: "News and public posts", url: null },
-  ],
-};
-
-export function channel(id: Channel["id"]): Channel {
-  const found = site.channels.find((c) => c.id === id);
-  if (!found) throw new Error(`No channel with id "${id}" in src/content/site.ts`);
-  return found;
-}
-
-/**
- * The main menu. The entry with `menu: "cohorts"` opens a dropdown listing
- * every cohort in src/content/cohorts.ts, so new cohorts appear on their own.
- */
-export const navigation: { href: string; label: string; menu?: "cohorts" }[] = [
-  { href: "/about", label: "About" },
-  { href: "/cohorts", label: "Cohorts", menu: "cohorts" },
-  { href: "/general-body", label: "General Body" },
-  { href: "/events", label: "Events" },
-  { href: "/team", label: "Team" },
-  { href: "/sponsors", label: "Partners" },
+/** Shown as icons in the footer, in this order. */
+export const socials: Social[] = [
+  { id: "instagram", label: "Instagram", url: "https://www.instagram.com/blockchainclub_ohiostate/" },
+  { id: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/company/blockchain-club-at-ohio-state/" },
+  // TODO(content): X and Discord links, if the club uses them.
+  { id: "x", label: "X", url: null },
+  { id: "discord", label: "Discord", url: null },
+  { id: "github", label: "GitHub", url: "https://github.com/osucryptoclub" },
 ];
 
-/** Pages linked from the footer but not the main menu. */
-export const secondaryNavigation = [
-  { href: "/general-body/events", label: "Event Photos" },
-  { href: "/find-your-cohort", label: "Find Your Cohort" },
-  { href: "/labs", label: "Labs" },
-  { href: "/projects", label: "Projects" },
-  { href: "/what-we-do", label: "What We Do" },
-  { href: "/contact", label: "Contact" },
-  { href: "/brand", label: "Brand" },
+export const instagram = socials[0].url!;
+
+export const navigation = [
+  { href: "/cohorts", label: "Cohorts" },
+  { href: "/curriculum", label: "Curriculum" },
+  { href: "/team", label: "Our Team" },
 ];
 
 export const disclaimer = {
@@ -113,9 +51,8 @@ export const disclaimer = {
 }[site.registration];
 
 /**
- * Where the cohort interest form posts. FormSubmit (formsubmit.co) emails each
- * submission, resume attached, to `site.email`, with no account or server code.
- * To use Formspree instead, replace this with the form's endpoint, e.g.
- * "https://formspree.io/f/xxxxxxx". Null keeps the form switched off.
+ * "By the numbers" on the home page. The section stays hidden until every
+ * entry has a confirmed value, so nothing unverified is ever shown.
  */
-export const interestFormEndpoint: string | null = site.email ? `https://formsubmit.co/${site.email}` : null;
+// TODO(content): four confirmed numbers, e.g. { value: "100+", label: "Members", note: "Across all four cohorts" }.
+export const stats: { value: string; label: string; note: string }[] = [];

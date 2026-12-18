@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ChannelIcon } from "@/components/channel-icon";
 import type { Person } from "@/content/people";
 import { withBasePath } from "@/lib/url";
 
@@ -11,80 +10,82 @@ const initials = (name: string) =>
     .join("")
     .toUpperCase();
 
-const icons = { LinkedIn: "linkedin", X: "x", GitHub: "github", Instagram: "instagram" } as const;
-type IconLabel = keyof typeof icons;
-const hasIcon = (label: string): label is IconLabel => label in icons;
+const icons = {
+  LinkedIn:
+    "M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z",
+  X: "M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z",
+};
+
+function Icon({ label, size }: { label: keyof typeof icons; size: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true">
+      <path d={icons[label]} />
+    </svg>
+  );
+}
 
 /**
- * One person: a portrait in grayscale that warms to color on hover, then their
- * name, role, and the links they chose to share. Without a photo, initials
- * stand in, so nobody's card looks broken.
+ * One person on the Team page: a square photo that blurs to reveal their
+ * links on hover or focus, then their name and role. Without a photo, their
+ * initials hold the space.
  */
-export function TeamCard({
-  person,
-  role,
-  compact = false,
-  index,
-  eager = false,
-}: {
-  person: Person;
-  role?: string;
-  compact?: boolean;
-  /** Shown as a small number tab on the portrait. */
-  index?: number;
-  /** Load the portrait right away, for cards that are on screen when the page opens. */
-  eager?: boolean;
-}) {
-  const links = (person.links ?? []).filter((l) => hasIcon(l.label));
+export function TeamCard({ person }: { person: Person }) {
+  const links = person.links ?? [];
+  const hoverReveal =
+    "group-focus-within:scale-[1.04] group-focus-within:blur-[5px] group-focus-within:brightness-[0.48] [@media(hover:hover)]:group-hover:scale-[1.04] [@media(hover:hover)]:group-hover:blur-[5px] [@media(hover:hover)]:group-hover:brightness-[0.48]";
   return (
-    <li className="group relative flex flex-col border border-white/10 bg-coal transition-colors duration-300 hover:border-white/25 focus-within:border-white/25">
-      <div className="relative aspect-[4/5] overflow-hidden bg-panel">
+    <li className="group relative flex flex-col border border-line bg-raised transition duration-300 ease-out hover:-translate-y-[3px] hover:border-scarlet focus-within:border-scarlet">
+      <div className="relative aspect-square overflow-hidden border-b border-line bg-surface">
         {person.photo ? (
           <Image
             src={withBasePath(person.photo)}
             alt=""
             fill
-            loading={eager ? "eager" : undefined}
-            sizes={
-              compact
-                ? "(min-width: 80rem) 11rem, (min-width: 40rem) 30vw, 33vw"
-                : "(min-width: 64rem) 18rem, (min-width: 40rem) 30vw, 50vw"
-            }
-            className="object-cover object-[50%_22%] grayscale transition duration-500 ease-block group-hover:scale-[1.03] group-hover:grayscale-0 group-focus-within:grayscale-0"
+            sizes="(min-width: 64rem) 12rem, (min-width: 40rem) 30vw, 50vw"
+            className={`object-cover object-[50%_25%] transition duration-300 ease-out ${hoverReveal}`}
           />
         ) : (
-          <span aria-hidden="true" className="absolute inset-0 grid place-items-center">
-            <span className="absolute inset-0 grid-ground opacity-60" />
-            <span className={`display relative text-white/20 ${compact ? "text-2xl" : "text-5xl"}`}>
-              {initials(person.name)}
-            </span>
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 grid place-items-center font-display text-4xl font-bold text-white/25 transition duration-300 group-focus-within:opacity-0 [@media(hover:hover)]:group-hover:opacity-0"
+          >
+            {initials(person.name)}
           </span>
         )}
-        {index !== undefined && (
-          <span aria-hidden="true" className="meta absolute bottom-0 left-0 bg-ink px-2 py-1 text-gray-200">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-        )}
-        <span
-          aria-hidden="true"
-          className="absolute bottom-0 left-0 h-0.5 w-0 bg-scarlet transition-[width] duration-500 ease-block group-hover:w-full"
-        />
-      </div>
-      <div className={`flex flex-1 flex-col ${compact ? "p-3" : "p-4 lg:p-5"}`}>
-        <h3 className={`leading-tight font-semibold ${compact ? "text-sm" : "text-[1.0625rem]"}`}>{person.name}</h3>
-        {role && <p className={`meta mt-2 text-scarlet-light ${compact ? "text-[0.5625rem]" : ""}`}>{role}</p>}
-        {!compact && person.major && <p className="mt-2 text-sm text-gray-400">{person.major}</p>}
         {links.length > 0 && (
-          <p className="mt-auto flex gap-1 pt-4">
+          <div className="absolute inset-0 z-10 flex scale-[0.92] items-center justify-center gap-3 opacity-0 transition duration-300 ease-out group-focus-within:scale-100 group-focus-within:opacity-100 [@media(hover:hover)]:group-hover:scale-100 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:none)]:hidden">
             {links.map((l) => (
               <a
                 key={l.url}
                 href={l.url}
-                rel="noopener"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label={`${person.name} on ${l.label}`}
-                className="grid size-8 first:-ml-2 place-items-center text-gray-400 transition-colors hover:text-white"
+                className={`grid size-10 place-items-center opacity-90 transition hover:scale-[1.08] hover:opacity-100 ${l.label === "LinkedIn" ? "text-[#0a66c2]" : "text-white"}`}
               >
-                <ChannelIcon id={icons[l.label as IconLabel]} size={16} />
+                <Icon label={l.label} size={26} />
+              </a>
+            ))}
+          </div>
+        )}
+        <span aria-hidden="true" className="absolute bottom-0 left-0 size-3 bg-scarlet" />
+      </div>
+      <div className="flex-1 p-4">
+        <h2 className="leading-tight font-semibold">{person.name}</h2>
+        <p className="mt-2 font-mono text-xs tracking-[0.16em] text-faint uppercase">{person.role}</p>
+        {/* Touch screens have no hover, so links sit under the name instead. */}
+        {links.length > 0 && (
+          <p className="mt-3 flex gap-2 [@media(hover:hover)]:hidden">
+            {links.map((l) => (
+              <a
+                key={l.url}
+                href={l.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${person.name} on ${l.label}`}
+                className="grid size-8 place-items-center"
+              >
+                <Icon label={l.label} size={18} />
               </a>
             ))}
           </p>
