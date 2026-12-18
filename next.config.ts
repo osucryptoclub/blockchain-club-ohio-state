@@ -10,8 +10,6 @@ const nextConfig: NextConfig = {
     trailingSlash: true,
     images: { unoptimized: true },
   }),
-  cacheComponents: !isGitHubPages,
-  partialPrefetching: !isGitHubPages,
   poweredByHeader: false,
   devIndicators: false,
   turbopack: {
@@ -23,16 +21,6 @@ const nextConfig: NextConfig = {
     },
   },
   ...(!isGitHubPages && {
-    // Cohort pages moved from term-based slugs to one page per cohort.
-    // Static exports cannot redirect, so this applies to server builds only.
-    async redirects() {
-      return [
-        { source: "/cohorts/builders-fall-2026", destination: "/cohorts/builders", permanent: true },
-        { source: "/cohorts/research-fall-2026", destination: "/cohorts/research", permanent: true },
-        { source: "/cohorts/investments-fall-2026", destination: "/cohorts/investment", permanent: true },
-        { source: "/cohorts/marketing-fall-2026", destination: "/cohorts/growth", permanent: true },
-      ];
-    },
     async headers() {
       return [
         {

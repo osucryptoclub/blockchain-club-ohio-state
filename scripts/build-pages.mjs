@@ -58,11 +58,6 @@ try {
   for (const path of staticRoutes) {
     await patchFile(path, (source) => `export const dynamic = "force-static";\n${source}`);
   }
-  await patchFile(join(root, "src", "lib", "events.ts"), (source) =>
-    source
-      .replace('import { cacheLife } from "next/cache";\n', "")
-      .replace(/^[ \t]*"use cache";\r?\n[ \t]*cacheLife\("hours"\);\r?\n/m, ""),
-  );
 
   await runBuild();
 } finally {

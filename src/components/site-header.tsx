@@ -1,135 +1,105 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, type CSSProperties } from "react";
-import { CohortsMenu } from "@/components/cohorts-menu";
-import { LogoLink, Wordmark } from "@/components/logo";
-import { navigation } from "@/content/site";
-import { orderedCohorts } from "@/lib/roster";
+import { useEffect, useState } from "react";
+import { Seal } from "@/components/logo";
+import { navigation, site } from "@/content/site";
+
+const isActive = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const menu = useRef<HTMLDialogElement>(null);
-  const close = () => menu.current?.close();
+  // The mobile menu stays open only on the page it was opened on, so it
+  // closes itself on navigation.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
+  const setOpen = (next: boolean) => setOpenOn(next ? pathname : null);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenOn(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   return (
-    <header className="site-header sticky top-0 z-40 border-b border-white/15 bg-black/85 text-white backdrop-blur-xl backdrop-saturate-150">
-      <div className="shell flex h-18 items-center justify-between gap-6">
-        <LogoLink>
-          <Wordmark />
-        </LogoLink>
+    <header className="gutter sticky top-0 z-40 border-b border-line bg-black">
+      <nav aria-label="Main" className="shell-wide flex h-20 items-center gap-6">
+        <Link href="/" className="mr-auto flex shrink-0 items-center gap-3">
+          <Seal className="size-13" sizes="52px" eager />
+          <span className="font-display text-h4 font-bold tracking-[0.06em] whitespace-nowrap uppercase max-[479px]:hidden">
+            {site.shortName}
+          </span>
+          <span className="sr-only">, home</span>
+        </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-8 xl:flex">
-          {navigation.map(({ href, label, menu }) =>
-            menu === "cohorts" ? (
-              <CohortsMenu key={href} label={label} />
-            ) : (
-            <Link
-              key={href}
-              href={href}
-              aria-current={pathname === href ? "page" : undefined}
-              className="group relative py-2 text-[0.9375rem] font-medium text-white/80 transition-colors hover:text-white aria-[current=page]:text-white"
-            >
-              {label}
-              <span
-                aria-hidden="true"
-                className="absolute bottom-0 left-0 h-1 w-full origin-left scale-x-0 bg-scarlet transition-transform duration-300 ease-block group-hover:scale-x-100 group-aria-[current=page]:scale-x-100"
-              />
-            </Link>
-            ),
-          )}
-          <Link
-            href="/join"
-            aria-current={pathname === "/join" ? "page" : undefined}
-            className="block-fill bg-scarlet px-6 py-3 text-[0.9375rem] font-semibold transition-colors [--fill:var(--color-white)] hover:text-black focus-visible:text-black"
+        <ul className="hidden items-center gap-1 lg:flex">
+          {navigation.map(({ href, label }) => {
+            const active = isActive(pathname, href);
+            return (
+              <li key={href}>
+                <Link
+                  href={href}
+                  aria-current={active ? "page" : undefined}
+                  className={`group relative inline-flex px-3 py-2 font-mono text-small font-medium tracking-[0.12em] whitespace-nowrap uppercase transition-colors hover:text-white ${active ? "text-white" : "text-muted"}`}
+                >
+                  {label}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-x-3 bottom-0.5 h-0.5 origin-left bg-accent transition-transform duration-150 group-hover:scale-x-100 ${active ? "scale-x-100" : "scale-x-0"}`}
+                  />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        {site.email && (
+          <a
+            href={`mailto:${site.email}`}
+            className="hidden border border-accent px-5 py-3 font-mono text-small font-semibold tracking-[0.12em] uppercase transition-colors hover:bg-scarlet hover:border-scarlet sm:inline-flex"
           >
-            Join the Club
-          </Link>
-        </nav>
+            Contact
+          </a>
+        )}
 
         <button
           type="button"
-          aria-label="Open menu"
-          aria-haspopup="dialog"
-          onClick={() => menu.current?.showModal()}
-          className="-mr-2 grid size-11 cursor-pointer place-items-center xl:hidden"
+          onClick={() => setOpen(!open)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          className="grid size-10 shrink-0 cursor-pointer place-items-center border border-line lg:hidden"
         >
-          <Menu aria-hidden="true" />
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d={open ? "M6 18 18 6M6 6l12 12" : "M4 7h16M4 12h16M4 17h16"} />
+          </svg>
         </button>
-      </div>
-      <span aria-hidden="true" className="progress absolute inset-x-0 -bottom-px h-0.5 bg-scarlet" />
+      </nav>
 
-      <dialog
-        ref={menu}
-        aria-label="Menu"
-        className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-scarlet text-white"
-      >
-        <div className="shell flex h-18 items-center justify-between border-b border-white/25">
-          <LogoLink>
-            <Wordmark />
-          </LogoLink>
-          <button
-            type="button"
-            aria-label="Close menu"
-            onClick={close}
-            className="-mr-2 grid size-11 cursor-pointer place-items-center"
-          >
-            <X aria-hidden="true" />
-          </button>
-        </div>
-        <nav aria-label="Mobile" className="shell flex flex-col py-4">
-          {navigation.map(({ href, label, menu }, i) => (
-            <div key={href} className="menu-item border-b border-white/25" style={{ "--i": i } as CSSProperties}>
+      <ul id="mobile-nav" hidden={!open} className="-mx-[clamp(1rem,0.5rem+2.5vw,2rem)] border-t border-line bg-black pb-4 lg:hidden">
+        {navigation.map(({ href, label }) => {
+          const active = isActive(pathname, href);
+          return (
+            <li key={href}>
               <Link
                 href={href}
-                onClick={close}
-                aria-current={pathname === href ? "page" : undefined}
-                className="wide block py-3.5 text-[1.75rem] leading-tight aria-[current=page]:underline aria-[current=page]:underline-offset-8"
+                aria-current={active ? "page" : undefined}
+                className={`block border-l-2 px-6 py-4 font-mono text-small tracking-[0.12em] uppercase ${active ? "border-accent text-white" : "border-transparent text-muted"}`}
               >
                 {label}
               </Link>
-              {menu === "cohorts" && (
-                <ul className="-mt-1 pb-3.5">
-                  <li>
-                    <Link
-                      href="/cohorts"
-                      onClick={close}
-                      aria-current={pathname === "/cohorts" ? "page" : undefined}
-                      className="flex items-center gap-3 py-1.5 pl-1 text-lg aria-[current=page]:underline aria-[current=page]:underline-offset-4"
-                    >
-                      <span aria-hidden="true" className="size-2 bg-white" />
-                      Overview
-                    </Link>
-                  </li>
-                  {orderedCohorts.map((c) => (
-                    <li key={c.slug}>
-                      <Link
-                        href={`/cohorts/${c.slug}`}
-                        onClick={close}
-                        aria-current={pathname === `/cohorts/${c.slug}` ? "page" : undefined}
-                        className="flex items-center gap-3 py-1.5 pl-1 text-lg aria-[current=page]:underline aria-[current=page]:underline-offset-4"
-                      >
-                        <span aria-hidden="true" className="size-2 bg-white" />
-                        {c.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ))}
-          <Link
-            href="/join"
-            onClick={close}
-            style={{ "--i": navigation.length } as CSSProperties}
-            className="menu-item mt-6 bg-white px-6 py-4 text-center text-lg font-semibold text-black"
-          >
-            Join the Club
-          </Link>
-        </nav>
-      </dialog>
+            </li>
+          );
+        })}
+        {site.email && (
+          <li>
+            <a href={`mailto:${site.email}`} className="block border-l-2 border-transparent px-6 py-4 font-mono text-small tracking-[0.12em] text-muted uppercase">
+              Contact
+            </a>
+          </li>
+        )}
+      </ul>
     </header>
   );
 }

@@ -1,10 +1,8 @@
 @import "tailwindcss";
 
 /*
- * Design system
- * The Oval at night. Black is the ground, scarlet is the light source, and the
- * square block is the one repeating shape: it marks lists, fills buttons, and
- * grows on hover. Hairlines divide; nothing is rounded.
+ * Design system: black ground, white type, one scarlet accent, hairline
+ * dividers, and square corners everywhere.
  */
 @theme {
   --color-*: initial;
@@ -12,34 +10,33 @@
   --color-current: currentColor;
   --color-white: #ffffff;
   --color-black: #000000;
-  --color-coal: #0b0b0c;
-  --color-panel: #141416;
+  --color-surface: #0e0e10;
+  --color-raised: #16161a;
+  /* Fills: buttons, markers. */
   --color-scarlet: #bb0000;
-  --color-scarlet-dark: #8b0000;
-  --color-gray-400: #a7b1b7;
-  /* Daylight: warm, light grounds for the welcoming pages. */
-  --color-mist: #f7f3f0;
-  --color-blush: #f9e3e1;
+  --color-scarlet-hover: #d61414;
+  /* Scarlet type on black; bright enough to read at small sizes. */
+  --color-accent: #ff3d3d;
+  --color-muted: rgb(255 255 255 / 0.72);
+  --color-faint: rgb(255 255 255 / 0.48);
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-line-strong: rgb(255 255 255 / 0.18);
 
-  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, Consolas, monospace;
+  --font-display: var(--font-tomorrow), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-tomorrow), ui-monospace, monospace;
 
-  --text-hero: clamp(2.125rem, 10.4vw, 3.75rem);
-  --text-hero--line-height: 0.98;
-  --text-hero-wide: clamp(3.5rem, min(6.5vw, 11.5svh), 6.75rem);
-  --text-hero-wide--line-height: 0.96;
-  --text-title: clamp(2.375rem, 6.2vw, 6rem);
-  --text-title--line-height: 0.97;
-  --text-heading: clamp(1.875rem, 4vw, 3.75rem);
-  --text-heading--line-height: 1.02;
-  --text-cell: clamp(1.5rem, 2.2vw, 2.125rem);
-  --text-cell--line-height: 1.15;
-  --text-subhead: clamp(1.25rem, 1.9vw, 1.625rem);
-  --text-subhead--line-height: 1.2;
-  --text-lead: clamp(1.125rem, 1.4vw, 1.3125rem);
-  --text-lead--line-height: 1.5;
+  --text-micro: clamp(0.6875rem, 0.66rem + 0.14vw, 0.75rem);
+  --text-small: clamp(0.8125rem, 0.78rem + 0.16vw, 0.875rem);
+  --text-body: clamp(0.9375rem, 0.9rem + 0.19vw, 1.0625rem);
+  --text-lead: clamp(1rem, 0.94rem + 0.31vw, 1.1875rem);
+  --text-h4: clamp(1.125rem, 1.05rem + 0.38vw, 1.375rem);
+  --text-h2: clamp(1.75rem, 1.35rem + 2vw, 3rem);
+  --text-h1: clamp(2.25rem, 1.5rem + 3.75vw, 4.5rem);
+  --text-display: clamp(2.5rem, 1.4rem + 5.5vw, 5.5rem);
+  --text-stat: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
 
-  --ease-block: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @layer base {
@@ -54,10 +51,9 @@
     background: var(--color-black);
     color: var(--color-white);
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
+    font-size: var(--text-body);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    overflow-wrap: break-word;
   }
 
   h1,
@@ -71,7 +67,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid currentColor;
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
 
@@ -81,639 +77,131 @@
   }
 }
 
-@utility wide {
-  font-stretch: 116%;
-  font-weight: 620;
-  letter-spacing: -0.04em;
-}
-
 @utility shell {
   width: 100%;
-  max-width: 92rem;
+  max-width: 75rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 4rem);
 }
 
-@utility band {
-  padding-block: clamp(5rem, 10vw, 10rem);
+@utility shell-wide {
+  width: 100%;
+  max-width: 87.5rem;
+  margin-inline: auto;
 }
 
-@utility muted {
-  color: color-mix(in srgb, currentColor 72%, transparent);
+@utility gutter {
+  padding-inline: clamp(1rem, 0.5rem + 2.5vw, 2rem);
 }
 
-/* Hairline that takes its color from the text around it. */
-@utility rule {
-  border-color: color-mix(in srgb, currentColor 18%, transparent);
-}
-
-@utility link {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
-  &:hover {
-    text-decoration-thickness: 2px;
-  }
-}
-
-/* A block that grows from the corner to fill its parent on hover or focus. */
-@utility block-fill {
+/* A full-width section with a hairline above it. */
+@utility section {
   position: relative;
-  isolation: isolate;
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0 calc(-1 * var(--bleed, 0px));
-    z-index: -1;
-    background: var(--fill, var(--color-scarlet));
-    clip-path: inset(0 100% 100% 0);
-    transition: clip-path 420ms var(--ease-block);
-  }
-  &:hover::before,
-  &:focus-visible::before {
-    clip-path: inset(0);
-  }
+  padding-block: clamp(3.5rem, 2rem + 7vw, 7.5rem);
+  padding-inline: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+  border-top: 1px solid var(--color-line);
 }
 
-/* Type that widens along Archivo's width axis when its row is active. */
-@utility widen {
-  font-stretch: 100%;
-  font-weight: 560;
-  letter-spacing: -0.035em;
-  transition:
-    font-stretch 380ms var(--ease-block),
-    color 200ms;
-  .group:hover &,
-  .group:focus-visible &,
-  [data-active="true"] & {
-    font-stretch: 122%;
-  }
-}
-
-/* Brushed metal type for large headings on black. The padding keeps
-   descenders inside the box that the gradient paints. */
-@utility metal {
-  padding-bottom: 0.16em;
-  margin-bottom: -0.16em;
-  color: transparent;
-  background: linear-gradient(100deg, #fff 0%, #fff 30%, #8d969c 46%, #fff 58%, #c3cace 78%, #fff 100%) 0 0 / 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  @media (forced-colors: active) {
-    color: CanvasText;
-    background: none;
-  }
-}
-
-@utility lab-button {
-  display: inline-flex;
-  min-height: 3.25rem;
-  cursor: pointer;
-  align-items: center;
-  gap: 0.6rem;
-  padding-inline: 1.5rem;
-  font-weight: 600;
-  transition:
-    background-color 200ms,
-    color 200ms;
-}
-
-@utility tilt {
-  perspective: 1100px;
-  & > * {
-    transform: rotateX(62deg) rotateZ(-14deg);
-  }
-}
-
-.progress {
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
-/* Film grain over everything. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  pointer-events: none;
-  opacity: 0.055;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* One light for every club photo. */
-.flight-photo img {
-  filter: saturate(0.88) contrast(1.07) brightness(0.95);
-}
-
-/* Cards that tilt under the pointer with a light on their surface. */
-[data-tilt] {
-  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition:
-    transform 500ms var(--ease-block),
-    border-color 300ms;
-}
-[data-tilt]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(26rem circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / 0.16), transparent 70%);
-  transition: opacity 400ms;
-}
-[data-tilt]:hover::after {
-  opacity: 1;
-}
-
-/* Letters cut from a black sheet, showing the metal beneath. */
-.cutout {
-  background: #000;
-  color: #fff;
-  mix-blend-mode: multiply;
-}
-
-/* The header stays put while pages change beneath it. */
-.site-header {
-  view-transition-name: site-header;
-}
-::view-transition-group(site-header) {
-  z-index: 10;
-}
-
-/* The journey: a still screen until the world is running, then a long scroll
-   behind one sticky stage. */
-.journey-stage {
-  position: relative;
-  min-height: min(60rem, calc(100svh - 4.5rem));
-  overflow: hidden;
-}
-.journey-panel {
-  position: absolute;
-  inset: 0;
-  z-index: 10;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 2.5rem clamp(1.25rem, 4vw, 4rem) 6rem;
-  padding-inline-end: 4rem;
-  opacity: 0;
-  pointer-events: none;
-}
-@media (width >= 92rem) {
-  .journey-panel {
-    padding-inline: calc((100vw - 92rem) / 2 + 4rem);
-  }
-}
-.journey-panel > * {
-  pointer-events: none;
-}
-.journey-panel[data-on="true"] :is(a, button) {
-  pointer-events: auto;
-}
-.journey-hero {
-  justify-content: flex-start;
-  opacity: 1;
-}
-.journey-panel.journey-finale {
-  justify-content: flex-start;
-  padding-top: clamp(3rem, 9svh, 7rem);
-  padding-inline-end: clamp(1.25rem, 4vw, 4rem);
-}
-.journey-rail {
-  display: none;
-}
-.journey-shade {
-  background: linear-gradient(90deg, rgb(0 0 0 / 0.62), transparent 52%);
-}
-/* Without the moving camera only the first screen is shown; cards follow it. */
-.journey:not([data-live]) .journey-panel:not(.journey-hero) {
-  display: none;
-}
-[data-scene] .journey-fallback,
-.journey:not([data-scene]) .journey-bar {
-  display: none;
-}
-[data-live] .journey-rail {
-  display: block;
-}
-.journey[data-live] {
-  height: 640svh;
-}
-.journey[data-live] .journey-stage {
-  position: sticky;
-  top: 4.5rem;
-  height: calc(100svh - 4.5rem);
-  min-height: 0;
-}
-html[data-world] .journey-cards {
-  display: none;
-}
-@media (width < 52rem) {
-  .journey-panel.journey-finale {
-    justify-content: flex-start;
-    padding-top: 3.5rem;
-  }
-  .journey-panel:not(.journey-hero, .journey-finale) {
-    justify-content: flex-end;
-    padding-bottom: 7.5rem;
-  }
-  .journey-shade {
-    background: linear-gradient(to top, rgb(0 0 0 / 0.8), transparent 62%);
-  }
-  .journey-rail {
-    display: none !important;
-  }
-}
-
-/* Introduction. Covers the page while <html> carries data-intro. */
-.intro {
-  display: none;
-}
-html[data-intro] .intro {
-  display: block;
-}
-html[data-intro]:not([data-intro="out"]) {
-  overflow: hidden;
-}
-html[data-intro]:not([data-intro="out"]) main * {
-  animation-play-state: paused;
-}
-.intro-mask {
-  display: block;
-  overflow: hidden;
-  padding-block: 0.06em;
-  margin-block: -0.06em;
-}
-.intro-mask > span {
-  display: block;
-}
-.intro-title {
-  font-size: clamp(2.4rem, 12.1vw, 17rem);
-  font-weight: 680;
-  line-height: 0.86;
-  letter-spacing: -0.05em;
+@utility eyebrow {
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
+  color: var(--color-accent);
 }
-.intro-title [data-line] {
-  font-stretch: var(--stretch, 116%);
-  white-space: nowrap;
+
+@utility heading {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
-.intro-bar {
-  display: block;
-  width: fit-content;
-  background: var(--color-scarlet);
-  padding: 0.95em 1.3em;
-  font-size: clamp(0.95rem, 2.5vw, 3.1rem);
+
+@utility lead {
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
   font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   white-space: nowrap;
-}
-@media (width < 48rem) {
-  .intro-bar {
-    margin-top: 1.1rem;
+  transition:
+    background 220ms var(--ease-out),
+    border-color 220ms var(--ease-out),
+    color 220ms var(--ease-out);
+  & svg {
+    flex-shrink: 0;
+    transition: transform 220ms var(--ease-out);
   }
-}
-.intro-scrim {
-  background: linear-gradient(to top, rgb(0 0 0 / 0.88), rgb(0 0 0 / 0.5) 50%, transparent);
-}
-
-/* Motion. Off unless the visitor allows it, and every element is fully visible
-   when it is off or unsupported. */
-@media (prefers-reduced-motion: no-preference) {
-  [data-tilt]:hover {
-    transition-duration: 120ms, 300ms;
-  }
-  html {
-    scroll-behavior: smooth;
-  }
-
-  .enter {
-    animation: enter 900ms var(--ease-block) backwards;
-    animation-delay: var(--delay, 0ms);
-  }
-
-  .hero-line {
-    animation: hero-line 1100ms var(--ease-block) backwards;
-    animation-delay: var(--delay, 0ms);
-  }
-
-  .tilt > * {
-    animation: orbit 160s linear infinite;
-  }
-
-  .glyph [data-draw] {
-    stroke-dasharray: 1;
-    animation: draw 1100ms var(--ease-block) backwards;
-  }
-  .glyph [data-pop] {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: pop 500ms var(--ease-block) 350ms backwards;
-  }
-
-  .cohort-glyph .lift,
-  .cohort-glyph .candle,
-  .cohort-glyph .node,
-  .cohort-glyph .ring,
-  .hashprint rect {
-    transform-box: fill-box;
-    transform-origin: center;
-    transition: transform 600ms var(--ease-block);
-    transition-delay: calc(var(--i) * 45ms);
-  }
-  .cohort:is(:hover, :focus-visible) .lift {
-    transform: translateY(calc(-10px - var(--i) * 7px));
-  }
-  .cohort:is(:hover, :focus-visible) .candle {
-    transform: translateY(-12px) scaleY(1.12);
-  }
-  .cohort:is(:hover, :focus-visible) .node {
-    transform: scale(1.35);
-  }
-  .cohort:is(:hover, :focus-visible) .ring {
-    transform: scale(1.07);
-  }
-  .cohort:is(:hover, :focus-visible) .trace {
-    stroke-dasharray: 1;
-    animation: draw 1200ms var(--ease-block);
-  }
-  .group:hover .hashprint rect {
-    transform: rotate(90deg) scale(1.15);
-  }
-
-  .slab {
-    animation: slab 620ms var(--ease-block) backwards;
-  }
-
-  .menu-panel {
-    animation: drop 260ms var(--ease-block) both;
-  }
-
-  .tick {
-    animation: tick 420ms var(--ease-block);
-  }
-
-  dialog[open] .menu-item {
-    animation: enter 520ms var(--ease-block) backwards;
-    animation-delay: calc(var(--i) * 40ms);
-  }
-
-  @supports (animation-timeline: view()) {
-    .rise {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
-    }
-    .metal {
-      animation: sheen linear both;
-      animation-timeline: view();
-    }
-    .rise.metal {
-      animation:
-        rise linear both,
-        sheen linear both;
-      animation-timeline: view(), view();
-      animation-range:
-        entry 0% entry 100%,
-        normal;
-    }
-
-    .flight {
-      height: 660svh;
-      view-timeline: --flight block;
-    }
-    .flight-stage {
-      position: sticky;
-      top: 4.5rem;
-      height: calc(100svh - 4.5rem);
-      overflow: hidden;
-      perspective: 1000px;
-    }
-    .flight-glow {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(60vmax 22vmax at 50% 104%, rgb(187 0 0 / 0.75), transparent 72%),
-        radial-gradient(34vmax 34vmax at 50% 50%, rgb(139 0 0 / 0.34), transparent 70%);
-      animation: glow linear both;
-      animation-timeline: --flight;
-    }
-    .flight-camera {
-      position: absolute;
-      inset: 0;
-      max-width: none;
-      transform-style: preserve-3d;
-      animation: fly linear both;
-      animation-timeline: --flight;
-      animation-range: contain 0% contain 100%;
-    }
-    .flight-list {
-      display: block;
-      columns: auto;
-      position: absolute;
-      inset: 0;
-      transform-style: preserve-3d;
-    }
-    .flight-title {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 100%;
-      margin: 0;
-      padding-inline: 1.25rem;
-      text-align: center;
-      animation: title-pass linear both;
-      animation-timeline: --flight;
-      animation-range: contain 0% contain 11%;
-    }
-    .flight-photo {
-      position: absolute;
-      left: var(--x);
-      top: var(--y);
-      width: min(var(--w), 74svh * var(--ratio));
-      margin: 0;
-      aspect-ratio: var(--ratio);
-      transform: translate(-50%, -50%) translateZ(var(--z)) rotateY(var(--turn));
-      backface-visibility: hidden;
-      box-shadow: 0 0 120px rgb(187 0 0 / 0.35);
-      animation:
-        photo-arrive linear both,
-        photo-pass linear forwards;
-      animation-timeline: --flight, --flight;
-      animation-range:
-        contain max(5.5%, calc(var(--at) * 100% - 36%)) contain max(13%, calc(var(--at) * 100% - 16%)),
-        contain calc(var(--at) * 100% + 1.5%) contain calc(var(--at) * 100% + 7%);
-    }
-    /* The last photo is where the camera stops. */
-    .flight-photo:last-child {
-      animation: photo-arrive linear both;
-      animation-timeline: --flight;
-      animation-range: contain 64% contain 84%;
-    }
-    @media (width < 48rem) {
-      .flight-photo {
-        transform: translate(-50%, -50%) translateZ(var(--z));
-        left: calc(50% + (var(--x) - 50%) * 0.24);
-        width: min(var(--w) * 2, 84vw, 60svh * var(--ratio));
-      }
-    }
-    .drift {
-      animation: drift linear both;
-      animation-timeline: view();
-    }
-    .words {
-      view-timeline: --words block;
-    }
-    .words > span {
-      animation: ink linear both;
-      animation-timeline: --words;
-      animation-range: cover calc(16% + var(--at) * 30%) cover calc(24% + var(--at) * 30%);
-    }
-    .progress {
-      animation: progress linear both;
-      animation-timeline: scroll(root block);
-    }
-  }
-
-  ::view-transition-group(.page) {
-    animation: none;
-  }
-  ::view-transition-old(.page) {
-    animation: vt-out 140ms ease-in both;
-  }
-  ::view-transition-new(.page) {
-    animation: vt-in 420ms var(--ease-block) both;
+  &:hover svg {
+    transform: translateX(3px);
   }
 }
 
-@keyframes enter {
-  from {
-    opacity: 0;
-    transform: translateY(1.5rem);
+@utility btn-solid {
+  background: var(--color-scarlet);
+  border: 1px solid var(--color-scarlet);
+  color: var(--color-white);
+  &:hover {
+    background: var(--color-scarlet-hover);
+    border-color: var(--color-scarlet-hover);
   }
 }
-@keyframes slab {
-  from {
-    opacity: 0;
-    transform: translateY(-5rem);
+
+@utility btn-outline {
+  border: 1px solid var(--color-line-strong);
+  color: var(--color-white);
+  &:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
   }
 }
-@keyframes drop {
-  from {
-    opacity: 0;
-    transform: translateY(-0.5rem);
-  }
+
+@utility tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  border: 1px solid var(--color-line);
 }
-@keyframes tick {
-  from {
-    opacity: 0.25;
-    transform: translateY(-0.2em);
-  }
+
+/* Faint dot grid that fades out toward the edges. */
+@utility dot-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: 30px 30px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 100%);
 }
-@keyframes hero-line {
-  from {
-    opacity: 0;
-    font-stretch: 62%;
-    letter-spacing: -0.02em;
-  }
+
+/* Hero text rises in on load, one line after another. */
+@utility rise {
+  animation: rise 500ms var(--ease-out) both;
+  animation-delay: var(--delay, 0ms);
 }
+
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(3rem);
-  }
-}
-@keyframes sheen {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: 0% 0;
-  }
-}
-@keyframes fly {
-  to {
-    transform: translateZ(var(--length));
-  }
-}
-@keyframes glow {
-  from {
-    opacity: 0.35;
-  }
-}
-@keyframes title-pass {
-  from {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(1.06);
-  }
-}
-@keyframes photo-arrive {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes photo-pass {
-  to {
-    opacity: 0;
-  }
-}
-@keyframes drift {
-  from {
-    transform: scale(1.07) translateY(-2%);
-  }
-  to {
-    transform: scale(1.07) translateY(2%);
-  }
-}
-@keyframes ink {
-  from {
-    color: color-mix(in srgb, currentColor 34%, transparent);
-  }
-}
-@keyframes progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes pop {
-  from {
-    transform: scale(0);
-  }
-}
-@keyframes orbit {
-  from {
-    transform: rotateX(62deg) rotateZ(-14deg);
-  }
-  to {
-    transform: rotateX(62deg) rotateZ(346deg);
-  }
-}
-@keyframes vt-out {
-  to {
-    opacity: 0;
-  }
-}
-@keyframes vt-in {
-  from {
-    opacity: 0;
-    transform: translateY(1rem);
+    transform: translateY(16px);
   }
 }
 
@@ -721,13 +209,7 @@ html[data-intro]:not([data-intro="out"]) main * {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
     animation: none !important;
+    transition: none !important;
   }
 }
