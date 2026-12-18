@@ -12,7 +12,7 @@ You don't need to touch the layout to keep the site current. Everything officers
 | --- | --- |
 | Email (where interest forms are sent), GroupMe (and its QR code), and social links | `src/content/site.ts` |
 | Events | `src/content/events.ts` |
-| Photos, the introduction, and the event photos page | `src/content/photos.ts` (files in `src/assets/photos/`) |
+| Photos and the event photos page | `src/content/photos.ts` (files in `src/assets/photos/`) |
 | Projects, research, and hackathon work | `src/content/projects.ts` |
 | People: exec board, cohort members, photos, LinkedIn | `src/content/people.ts` |
 | Cohorts: what they do, what they have done, next semester | `src/content/cohorts.ts` |
@@ -82,34 +82,36 @@ src/
 tests/          Tests for src/lib
 ```
 
-Two parts are worth knowing before you change them:
+A few parts are worth knowing before you change them:
 
-- **The Oval network** (`src/lib/oval.ts`, `src/lib/scene.ts`, `src/components/oval-scene.tsx`) is the club's signature graphic: the crossing paths of the Oval as a lit 3D scene with a block at every crossing. Its shape is inspired by the Oval and is not a map of it. Clicking a block runs a shortest-path broadcast to every other block. It measures the hero copy and places itself clear of it.
-- **The journey** (`src/lib/world.ts`, `src/components/world/`) opens the home page: one WebGL scene whose camera follows the scroll past a monument for each track. `KEYS` in `world.ts` is the camera path. Without WebGL 2, or under reduced motion, it is one still screen and the tracks are listed as cards.
+- **Shared building blocks** live in `src/components/section.tsx` (`Eyebrow`, `SectionHeading`, `Split`, `Band`, `Cells`, `Rows`, `Tags`, `Stats`, `Closing`), `page-hero.tsx`, `action.tsx` (buttons), and `club-photo.tsx` (every club photo, cropped to its focus point with a true caption). Build new pages from these rather than styling from scratch.
+- **Cohort rows** (`src/components/cohort-block.tsx`) present each track with its keywords, activities, status, and diagram. They are shared by the home page and `/cohorts`.
+- **The Oval network** (`src/lib/oval.ts`, `src/lib/scene.ts`, `src/lib/world.ts`) still draws the social preview images through `src/lib/social.tsx`.
 - **Labs** (`src/lib/labs.ts`, `src/components/labs/`, text in `src/content/labs.ts`) are four interactive experiments. All of their logic is tested.
 - **The cohort finder** (`src/content/quiz.ts`, `src/lib/quiz.ts`) is six questions and a share card.
 - **Social previews** are drawn by `src/lib/social.tsx` from each page's `opengraph-image.tsx`.
 - **Cohort logos** (`src/lib/cohort-marks.ts`) are one family cut from the isometric block. SVG and PNG files for print and social are in `public/brand/cohorts/`, for dark and light grounds.
-- **Photo flight** (`src/components/photo-flight.tsx`) moves a camera through club photos as the page scrolls, using CSS only. It is set in columns under reduced motion and in browsers without scroll-driven animation.
-- **Liquid metal** (`src/components/liquid-metal.tsx`) is one small shader used behind closing sections and inside the footer wordmark.
-- **The introduction** (`src/components/intro/`) plays on the first home page visit of a session and every time the logo is clicked. `intro-script.tsx` decides before first paint, `timeline.ts` holds the GSAP timing, and `stage.ts` draws everything in one WebGL canvas. It is skipped for reduced motion, data saving, and browsers without WebGL 2. Open `/?intro` to replay it.
-- **The chain demo** (`src/lib/chain.ts`, `src/components/chain-demo.tsx`) hashes three blocks with SHA-256 in the browser.
+- **The application countdown** (`src/components/countdown.tsx`, dates in `src/content/applications.ts`) is on the Join page.
+- **The chain demo** (`src/lib/chain.ts`, `src/components/chain-demo.tsx`) hashes three blocks with SHA-256 in the browser. It is not currently placed on a page.
 
 ## Brand
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `black` | `#000000` | Page background |
-| `scarlet` | `#BB0000` | Primary buttons, block markers, light, feature sections |
-| `scarlet-dark` | `#8B0000` | Glows |
-| `white` | `#FFFFFF` | Text, the Projects section |
-| `coal`, `panel`, `gray-400` | see `globals.css` | Raised surfaces and secondary text |
+| `ink` | `#0B0B0D` | Page background |
+| `coal` | `#111111` | Alternating sections and cards |
+| `scarlet` | `#BB0000` | Primary buttons, active navigation, display accents, block markers |
+| `scarlet-dark` | `#8C0000` | Button hover, glows |
+| `scarlet-light` | `#FF4A4A` | Small scarlet text (eyebrows, roles) where `#BB0000` is too dark to read |
+| `gray` | `#666666` | Quiet metadata |
+| `white` | `#FFFFFF` | Text |
+| `panel`, `gray-200`, `gray-400`, `paper` | see `globals.css` | Raised surfaces, secondary text, logo plates |
 
-Scarlet on black is only strong enough for large shapes. Keep small text white or gray.
+Use scarlet sparingly: one primary action per view, accents in headings, and the square block mark. Small text in scarlet uses `scarlet-light`.
 
-Motion lives in `globals.css` and uses CSS scroll-driven animations, so it costs no JavaScript. It is off for visitors who ask for reduced motion, and nothing is hidden when it is off or unsupported.
+Display type is Archivo stretched wide in capitals (the `display` utility), headings are Archivo wide in sentence case (`wide`), body text is Inter, and labels are IBM Plex Mono (`eyebrow`, `meta`). All are self-hosted at build time. Corners are square, sections are divided by hairlines, and a faint square grid (`grid-ground`) sits behind heroes.
 
-Type is Archivo, with a wide cut for headings, and IBM Plex Mono for code and hashes. Both are self-hosted at build time.
+Motion lives in `globals.css` and uses CSS animations and scroll-driven animations, so it costs no JavaScript. It is off for visitors who ask for reduced motion, and nothing is hidden when it is off or unsupported.
 
 Always write the name as **Blockchain Club at Ohio State**.
 

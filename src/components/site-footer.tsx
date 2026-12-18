@@ -1,69 +1,123 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { ChannelLink } from "@/components/channel-link";
-import { LiquidMetal } from "@/components/liquid-metal";
+import { ChannelIcon } from "@/components/channel-icon";
 import { LogoLink, Seal } from "@/components/logo";
-import { disclaimer, navigation, secondaryNavigation, site } from "@/content/site";
-import { withBasePath } from "@/lib/url";
+import { cohorts } from "@/content/cohorts";
+import { channel, disclaimer, secondaryNavigation, site } from "@/content/site";
+
+const columns = [
+  {
+    title: "Club",
+    links: [
+      { href: "/about", label: "About" },
+      { href: "/general-body", label: "General Body" },
+      { href: "/events", label: "Events" },
+      { href: "/team", label: "Team" },
+      { href: "/sponsors", label: "Partners" },
+      { href: "/join", label: "Join the Club" },
+    ],
+  },
+  {
+    title: "Cohorts",
+    links: [
+      { href: "/cohorts", label: "Overview" },
+      ...cohorts.map((c) => ({ href: `/cohorts/${c.slug}`, label: c.name })),
+      { href: "/cohorts#interest", label: "Interest form" },
+    ],
+  },
+  { title: "Explore", links: secondaryNavigation },
+];
 
 export function SiteFooter() {
+  const open = site.channels.filter((c) => c.url);
+  const github = channel("github");
   return (
-    <footer className="rule relative overflow-hidden border-t bg-black text-white">
-      <div className="shell pt-16 pb-10 lg:pt-24">
+    <footer className="border-t border-white/10 bg-ink text-white">
+      <div className="shell pt-16 pb-10 lg:pt-20">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12">
-          <div className="sm:col-span-2 lg:col-span-5">
+          <div className="sm:col-span-2 lg:col-span-4">
             <LogoLink>
-              <Seal className="size-28" sizes="112px" />
-              <span className="sr-only">Blockchain Club at Ohio State, home</span>
+              <span className="flex items-center gap-4">
+                <Seal className="size-14" sizes="56px" />
+                <span className="display text-lg leading-tight">
+                  Blockchain Club
+                  <span className="block text-scarlet">at Ohio State</span>
+                </span>
+              </span>
+              <span className="sr-only">, home</span>
             </LogoLink>
-            <p className="muted mt-6 max-w-[30ch] text-lead">{site.tagline}</p>
+            <p className="mt-6 max-w-[34ch] text-gray-400">{site.tagline}</p>
+            {open.length > 0 && (
+              <ul className="mt-6 flex gap-2">
+                {open.map((c) => (
+                  <li key={c.id}>
+                    <a
+                      href={c.url!}
+                      rel="noopener"
+                      aria-label={`${site.name} on ${c.label}`}
+                      className="grid size-10 place-items-center border border-white/15 text-gray-200 transition-colors hover:border-scarlet hover:text-white"
+                    >
+                      <ChannelIcon id={c.id} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
-          <nav aria-label="Footer" className="lg:col-span-4">
-            <h2 className="text-sm text-gray-400">Site</h2>
-            <ul className="mt-3 grid grid-cols-2 gap-x-10">
-              {[...navigation.filter((n) => n.href !== "/"), ...secondaryNavigation, { href: "/join", label: "Join the Club" }].map(({ href, label }) => (
-                <li key={href}>
-                  <Link href={href} className="inline-block py-1.5 hover:underline hover:underline-offset-4">
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="lg:col-span-3">
-            <h2 className="text-sm text-gray-400">Community</h2>
-            <ul className="mt-3">
-              {site.email && (
-                <li className="py-1.5">
-                  <a href={`mailto:${site.email}`} className="link">
-                    {site.email}
-                  </a>
-                </li>
-              )}
-              {site.channels.map((c) => (
-                <li key={c.id} className="py-1.5">
-                  <ChannelLink channel={c} />
-                </li>
-              ))}
-            </ul>
-          </div>
+
+          {columns.map((col) => (
+            <nav key={col.title} aria-label={col.title} className="lg:col-span-2 lg:first-of-type:col-start-7">
+              <h2 className="eyebrow">{col.title}</h2>
+              <ul className="mt-4">
+                {col.links.map(({ href, label }) => (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      className="inline-block py-1.5 text-[0.9375rem] text-gray-200 transition-colors hover:text-scarlet-light"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
 
-        <div className="relative isolate mt-20 -mx-1 overflow-hidden lg:mt-28">
-          <LiquidMetal className="-z-10" shine={0.9} />
-          <p className="cutout wide px-1 py-[0.06em] text-[min(10.9vw,10.15rem)] leading-[0.92]">
-            Blockchain Club <span className="block pb-[0.1em]">at Ohio State</span>
+        {(site.email || site.channels.some((c) => !c.url)) && (
+          <div className="mt-14 flex flex-wrap gap-x-8 gap-y-2 border-t border-white/10 pt-6 text-sm text-gray-400">
+            {site.email && (
+              <a href={`mailto:${site.email}`} className="link text-gray-200">
+                {site.email}
+              </a>
+            )}
+            {site.channels
+              .filter((c) => !c.url)
+              .map((c) => (
+                <span key={c.id}>
+                  {c.label} <span className="text-gray-600">· coming soon</span>
+                </span>
+              ))}
+          </div>
+        )}
+
+        <div className="mt-6 flex flex-col gap-4 border-t border-white/10 pt-6 lg:flex-row lg:items-start lg:justify-between">
+          <p className="max-w-[88ch] text-xs leading-relaxed text-gray-400">{disclaimer}</p>
+          <p className="meta shrink-0">
+            © {site.name}
           </p>
         </div>
-
-        <div className="rule mt-14 border-t pt-6">
-          <p className="max-w-[90ch] text-sm text-gray-400">{disclaimer}</p>
-          {/* A full load, because the choice to play is made before first paint. */}
-          <p className="mt-4 text-sm motion-reduce:hidden">
-            <a href={withBasePath("/?intro")} className="link text-gray-400 hover:text-white">
-              Replay the introduction
+        {github.url && (
+          <p className="mt-4">
+            <a
+            href={github.url}
+            rel="noopener"
+            className="meta inline-flex items-center gap-1.5 transition-colors hover:text-white"
+          >
+            Built by members, in the open <ArrowUpRight size={12} aria-hidden="true" />
             </a>
           </p>
-        </div>
+        )}
       </div>
     </footer>
   );

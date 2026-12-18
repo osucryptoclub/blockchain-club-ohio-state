@@ -18,7 +18,7 @@ export default function FindYourCohort() {
           <CohortFinder />
         </div>
       </section>
-      <Closing title="Ready to apply?" href="/join#apply" label="See when applications open" />
+      <Closing title="Ready to apply?" href="/join#applications" label="See when applications open" />
     </>
   );
 }

@@ -23,25 +23,29 @@ export default function Contact() {
   return (
     <>
       <PageHero
-        title="Get in touch."
+        eyebrow="Contact"
+        title="Get in"
+        accent="touch."
         action={email && <Action href={`mailto:${email}`}>{email}</Action>}
       >
-        {email
-          ? "Email is the best way to reach club officers."
-          : "Our official email address will be posted here once it is confirmed. Until then, use the open channels below."}
+        <p>
+          {email
+            ? "Email is the best way to reach club officers."
+            : "Our official email address will be posted here once it is confirmed. Until then, reach us on the open channels below."}
+        </p>
       </PageHero>
 
-      <Split title="What to write about">
+      <Split eyebrow="Channels" title="Where to find us">
+        <ChannelList />
+      </Split>
+
+      <Split eyebrow="Topics" title="What to write about" tone="coal">
         <Rows items={topics} />
         {email && (
           <p className="mt-10">
             <Action href={`mailto:${email}`}>Email us</Action>
           </p>
         )}
-      </Split>
-
-      <Split title="Where to find us" tone="scarlet">
-        <ChannelList />
       </Split>
     </>
   );

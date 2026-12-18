@@ -1,7 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import logo from "@/assets/club-logo.png";
-import { withBasePath } from "@/lib/url";
 
 /** The club's logo: the block O with a bitcoin. Transparent background. */
 export function Seal({ className = "", sizes, eager = false }: { className?: string; sizes: string; eager?: boolean }) {
@@ -12,15 +12,12 @@ export function Seal({ className = "", sizes, eager = false }: { className?: str
   );
 }
 
-/**
- * The logo's link home, which always plays the introduction. It loads the page
- * in full because the choice to play is made before first paint.
- */
-export function LogoLink({ children }: { children: ReactNode }) {
+/** The logo's link home. */
+export function LogoLink({ children, onClick }: { children: ReactNode; onClick?: () => void }) {
   return (
-    <a href={withBasePath("/?intro")} className="block w-fit">
+    <Link href="/" onClick={onClick} className="block w-fit">
       {children}
-    </a>
+    </Link>
   );
 }
 
@@ -41,10 +38,10 @@ export function Mark({ className }: { className?: string }) {
 export function Wordmark() {
   return (
     <span className="flex items-center gap-3">
-      <Seal className="size-13" sizes="52px" eager />
-      <span className="text-[0.9375rem] leading-[1.15]">
-        <span className="block font-bold tracking-tight">Blockchain Club </span>
-        <span className="block">at Ohio State</span>
+      <Seal className="size-10" sizes="40px" eager />
+      <span className="leading-none">
+        <span className="display block text-[0.9375rem] tracking-[0.02em]">Blockchain Club</span>
+        <span className="meta mt-1 block text-[0.625rem] text-gray-400">at Ohio State</span>
         <span className="sr-only">, home</span>
       </span>
     </span>

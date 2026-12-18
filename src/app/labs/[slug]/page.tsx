@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { Action, TextLink } from "@/components/action";
 import { CohortBadge } from "@/components/cohort-logo";
 import { Lab } from "@/components/labs/lab";
@@ -23,7 +24,20 @@ export async function generateMetadata({ params }: PageProps<"/labs/[slug]">): P
   };
 }
 
-export default async function LabPage({ params }: PageProps<"/labs/[slug]">) {
+/**
+ * Everything on this page comes from the URL's slug, so the slug is read inside
+ * Suspense: the shared shell Next.js prefetches for every link to this route
+ * can't depend on one URL. Each slug is still prerendered in full.
+ */
+export default function LabPage({ params }: PageProps<"/labs/[slug]">) {
+  return (
+    <Suspense fallback={<div aria-busy="true" className="min-h-[70svh]" />}>
+      <LabContent params={params} />
+    </Suspense>
+  );
+}
+
+async function LabContent({ params }: Pick<PageProps<"/labs/[slug]">, "params">) {
   const lab = getLab((await params).slug);
   if (!lab) notFound();
   const track = tracks.find((t) => t.slug === lab.slug);
@@ -48,7 +62,7 @@ export default async function LabPage({ params }: PageProps<"/labs/[slug]">) {
       <Split title="What you just saw" tone="paper">
         <p className="wide max-w-[30ch] text-[clamp(1.5rem,2.6vw,2.375rem)] leading-tight">{lab.lesson}</p>
         <p className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
-          <TextLink href={`/cohorts#${lab.slug}`}>{`The ${track?.name} cohort`}</TextLink>
+          <TextLink href={`/cohorts/${lab.slug}`}>{`The ${track?.name} cohort`}</TextLink>
           <TextLink href="/labs">All labs</TextLink>
         </p>
       </Split>

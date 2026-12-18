@@ -10,5 +10,5 @@ export function generateStaticParams() {
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const lab = getLab((await params).slug);
-  return socialImage(lab?.title ?? "Labs", lab ? `A hands-on lab. About ${lab.minutes} minutes.` : "Hands-on labs.", lab?.slug);
+  return socialImage(lab?.title ?? "Labs", lab ? `A hands-on lab. About ${lab.minutes} minutes.` : "Hands-on labs.", lab?.slug, { eyebrow: "Lab" });
 }

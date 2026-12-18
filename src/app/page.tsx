@@ -1,254 +1,345 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import type { CSSProperties } from "react";
+import Link from "next/link";
+import type { CSSProperties, ReactNode } from "react";
 import { Action, TextLink } from "@/components/action";
-import { CohortBadge } from "@/components/cohort-logo";
+import { ClubPhoto } from "@/components/club-photo";
+import { cohortGrounds } from "@/components/cohort-block";
+import { CohortGlyph } from "@/components/cohort-glyph";
 import { EventKinds, EventList } from "@/components/event-list";
-import { PhotoFlight } from "@/components/photo-flight";
-import { ScrollWords } from "@/components/scroll-words";
-import { Cells } from "@/components/section";
+import { Eyebrow, SectionHeading } from "@/components/section";
 import { SponsorGrid } from "@/components/sponsor-grid";
-import { TeamCard } from "@/components/team-card";
-import { OvalWorld } from "@/components/world/oval-world";
-import { photos, type PhotoId } from "@/content/photos";
-import { site } from "@/content/site";
+import { channel, site } from "@/content/site";
 import { sponsors } from "@/content/sponsors";
 import { trackNumber, tracks } from "@/content/tracks";
 import { getEvents } from "@/lib/events";
-import { execBoard } from "@/lib/roster";
 
 export const metadata: Metadata = {
-  title: { absolute: `${site.name} | Learn, connect, and grow together` },
+  title: { absolute: `${site.name} | Learn crypto. Build it. Lead it.` },
   alternates: { canonical: "/" },
 };
 
-const verbs = [
-  { title: "Learn", text: "Start from zero. Friendly sessions cover the basics of blockchain and crypto." },
-  { title: "Connect", text: "Meet students who share your curiosity, plus speakers from across the industry." },
-  { title: "Build", text: "Work on real projects with teammates who have your back." },
-  { title: "Grow", text: "Conferences, trips, and opportunities that open doors for your career." },
-];
-
-/** The photos above the fold: one big room, then two smaller moments. */
-const collage: { id: PhotoId; className: string; sizes: string; priority?: boolean }[] = [
-  { id: "meeting", className: "col-span-2 aspect-[16/10]", sizes: "(min-width: 64rem) 52vw, 100vw", priority: true },
-  { id: "members", className: "aspect-[4/3]", sizes: "(min-width: 64rem) 26vw, 50vw" },
-  { id: "rooftop", className: "aspect-[4/3]", sizes: "(min-width: 64rem) 26vw, 50vw" },
-];
-
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
+
+/**
+ * The home page reads as one continuous scroll on a single ground: sections
+ * are spaced, not boxed, and only take padding below so they run together.
+ */
+const flow = "pb-[clamp(4.5rem,9vw,8.5rem)]";
+
+/** Every cohort keyword, for the ribbon under the hero. */
+const ribbon = tracks.flatMap((t) => [t.name, ...t.keywords]);
+
+const groupme = channel("groupme");
+
+const faqs: { q: string; a: ReactNode }[] = [
+  {
+    q: "What is blockchain, in one minute?",
+    a: "A blockchain is a shared record that many computers keep in sync, so no single company controls it. It’s the technology behind Bitcoin, Ethereum, and stablecoins, and it’s where our general body meetings start.",
+  },
+  {
+    q: "Do I need experience or a certain major?",
+    a: "No. Members come from every major and every year, and plenty started from zero. General body meetings are built for people who are new to crypto.",
+  },
+  {
+    q: "How do I get involved?",
+    a: (
+      <>
+        Join the general body. There’s no application: get on the GroupMe for meeting times, then show up.{" "}
+        <Link className="link" href="/join">
+          How to join
+        </Link>
+      </>
+    ),
+  },
+  {
+    q: "How do cohorts work?",
+    a: (
+      <>
+        Cohorts are small teams that go deeper for a full semester: Builders, Investment, Research, and Growth. Fill
+        out the interest form and we reach out to help you find the one that fits.{" "}
+        <Link className="link" href="/find-your-cohort">
+          Find your cohort
+        </Link>
+      </>
+    ),
+  },
+  {
+    q: "What events are coming up?",
+    a: (
+      <>
+        Speakers, education panels, socials, and conference trips. New dates go up on the{" "}
+        <Link className="link" href="/events">
+          events page
+        </Link>{" "}
+        and in the GroupMe first.
+      </>
+    ),
+  },
+  {
+    q: "How can my organization partner with the club?",
+    a: (
+      <>
+        Sponsor an event, send a speaker, recruit our members, or build something with a cohort.{" "}
+        <Link className="link" href="/sponsors">
+          Partner with us
+        </Link>
+      </>
+    ),
+  },
+];
 
 export default async function Home() {
   const { upcoming } = await getEvents();
-  const leaders = execBoard().slice(0, 6);
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-mist text-black">
+      {/* Hero: short, so people get to what they came for. */}
+      <section className="relative isolate overflow-hidden">
+        <div aria-hidden="true" className="grid-ground absolute inset-0 -z-10" />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[radial-gradient(60rem_30rem_at_100%_0%,#f9e3e1,transparent_70%)]"
+          className="absolute -bottom-64 -left-48 -z-10 size-[48rem] bg-[radial-gradient(circle,rgb(187_0_0/0.22),transparent_62%)]"
         />
-        <div className="shell grid gap-10 pt-8 pb-16 lg:min-h-[min(54rem,calc(100svh-4.5rem))] lg:grid-cols-12 lg:items-center lg:gap-14 lg:pt-12 lg:pb-20">
-          <ul className="enter grid grid-cols-2 gap-2 sm:gap-3 lg:order-last lg:col-span-6" style={delay(120)}>
-            {collage.map(({ id, className, sizes, priority }) => {
-              const photo = photos[id];
-              return (
-                <li key={id} className={`relative overflow-hidden bg-blush ${className}`}>
-                  <Image
-                    src={photo.full}
-                    alt={photo.alt}
-                    fill
-                    sizes={sizes}
-                    priority={priority}
-                    placeholder="blur"
-                    className="object-cover"
-                    style={{ objectPosition: `${photo.focus[0] * 100}% ${photo.focus[1] * 100}%` }}
-                  />
-                </li>
-              );
-            })}
-          </ul>
-          <div className="lg:col-span-6">
-            <p className="enter flex items-center gap-3 font-semibold tracking-tight">
-              <span aria-hidden="true" className="size-3 shrink-0 bg-scarlet" />
-              {site.name}
-            </p>
-            <h1 className="wide mt-6 text-[clamp(2.375rem,4.6vw,4.5rem)] leading-[0.98]">
+        <div className="grid lg:min-h-[min(46rem,calc(100svh-4.5rem))] lg:grid-cols-2">
+          <div className="flex flex-col justify-center px-[clamp(1.25rem,4vw,3rem)] pt-16 pb-14 lg:py-20 lg:pl-[max(clamp(1.25rem,4vw,3rem),calc((100vw-82rem)/2+3rem))]">
+            <Eyebrow className="enter">Blockchain at The Ohio State University</Eyebrow>
+            <h1 className="display mt-7 text-hero">
               <span className="hero-line block" style={delay(80)}>
                 Learn crypto.
               </span>
-              <span className="hero-line block" style={delay(190)}>
-                Make friends.
+              <span className="hero-line block" style={delay(180)}>
+                Build it.
               </span>
-              <span className="hero-line block text-scarlet lg:whitespace-nowrap" style={delay(300)}>
-                Grow together.
+              <span className="hero-line block text-scarlet" style={delay(280)}>
+                Lead it.
               </span>
             </h1>
-            <p className="enter mt-8 max-w-[34rem] text-lead" style={delay(480)}>
+            <p className="enter mt-8 max-w-[44ch] text-lead text-gray-200" style={delay(420)}>
               {site.description}
             </p>
-            <div className="enter mt-8 flex flex-wrap gap-3" style={delay(600)}>
-              <Action href="/general-body">Join the Community</Action>
-              <Action href="#get-involved" variant="outline">
-                Ways to get involved
+            <div className="enter mt-10 flex flex-wrap gap-3" style={delay(520)}>
+              <Action href="/join">Join the Club</Action>
+              <Action href="/sponsors" variant="outline">
+                Partner with us
               </Action>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section id="get-involved" className="grid lg:grid-cols-2">
-        <div className="bg-white py-24 text-black pr-[clamp(1.25rem,4vw,4rem)] pl-[calc(max(0px,(100vw-92rem)/2)+clamp(1.25rem,4vw,4rem))] lg:py-32">
-          <p className="font-mono text-sm tracking-wider uppercase opacity-70">Open to everyone</p>
-          <h2 className="rise wide mt-4 max-w-[13ch] text-heading">The general body.</h2>
-          <p className="muted mt-6 mb-10 max-w-[42ch] text-lead">
-            Guest speakers, education panels, giveaways, and socials. No application and no experience needed. Just
-            show up.
-          </p>
-          <Action href="/general-body">Join the GroupMe</Action>
-        </div>
-        <div className="bg-scarlet px-[clamp(1.25rem,4vw,4rem)] py-24 text-white lg:py-32">
-          <p className="font-mono text-sm tracking-wider uppercase opacity-80">Go deeper</p>
-          <h2 className="rise wide mt-4 max-w-[13ch] text-heading">The cohorts.</h2>
-          <p className="mt-6 mb-10 max-w-[42ch] text-lead opacity-90">
-            Small teams that build, research, invest, and grow the club together, all semester long.
-          </p>
-          <Action href="/cohorts" variant="inverse">
-            Explore the cohorts
-          </Action>
-        </div>
-      </section>
-
-      <section id="about" aria-labelledby="about-title" className="band bg-mist text-black">
-        <div className="shell">
-          <h2 id="about-title" className="sr-only">
-            About the club
-          </h2>
-          <ScrollWords
-            className="wide max-w-[24ch] text-[clamp(1.875rem,4.9vw,4.75rem)] leading-[1.04]"
-            text="A welcoming home at Ohio State for anyone curious about blockchain and crypto."
-          />
-          <div className="mt-12 flex flex-wrap items-end justify-between gap-8">
-            <p className="muted max-w-[52ch] text-lead">
-              Whether you’ve never bought a coin or you’ve shipped smart contracts, there’s a place for you here.
-              Bring your curiosity. We’ll bring the people.
+          <div className="enter relative min-h-[22rem] lg:min-h-0" style={delay(160)}>
+            <ClubPhoto id="meeting" priority caption={false} sizes="(min-width: 64rem) 50vw, 100vw" fill />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 hidden w-40 bg-linear-to-r from-ink to-transparent lg:block"
+            />
+            <p className="meta absolute right-0 bottom-0 bg-ink/90 px-3 py-2 text-gray-200 backdrop-blur-sm">
+              Club meeting
             </p>
-            <TextLink href="/about">About the club</TextLink>
-          </div>
-          <div className="mt-16 lg:mt-24">
-            <Cells items={verbs} columns={4} />
           </div>
         </div>
       </section>
 
-      <div id="cohorts">
-        <OvalWorld
-          hero={
-            <>
-              <p className="flex items-center gap-3 font-semibold tracking-tight lg:text-subhead">
-                <span aria-hidden="true" className="size-3 shrink-0 bg-scarlet" />
-                Our cohorts
-              </p>
-              <h2 className="metal wide mt-6 text-[clamp(2.5rem,7vw,6.5rem)] leading-[0.95]">
-                Four cohorts. <span className="block">One community.</span>
-              </h2>
-              <div className="mt-8 max-w-[34rem] lg:mt-auto lg:max-w-[29rem]">
-                <p className="text-lead">
-                  When you’re ready to go deeper, join a small team that builds, invests, researches, or grows the
-                  club. Scroll to meet each one.
-                </p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <Action href="/cohorts">Cohorts overview</Action>
-                </div>
-              </div>
-            </>
-          }
-          chapters={tracks.map(({ slug, name, focus, keywords }, i) => (
-            <div key={slug}>
-              <p className="flex items-center gap-4 font-semibold">
-                <CohortBadge slug={slug} className="size-14 lg:size-16" />
-                Cohort {trackNumber(i)}
-              </p>
-              <h3 className="metal wide mt-5 text-[clamp(2.5rem,7vw,6.5rem)] leading-[0.95]">{name}</h3>
-              <p className="mt-5 max-w-[26ch] text-lead font-semibold">{focus}</p>
-              <p className="mt-4 hidden flex-wrap gap-2 text-sm font-medium sm:flex">
-                {keywords.map((k) => (
-                  <span key={k} className="border border-white/30 bg-black/40 px-3 py-1 backdrop-blur-sm">
-                    {k}
-                  </span>
-                ))}
-              </p>
-              <div className="mt-7">
-                <Action href={`/cohorts/${slug}`}>Meet {name}</Action>
-              </div>
-            </div>
+      {/* Ribbon */}
+      <div aria-hidden="true" className="overflow-hidden border-y border-white/10 py-4">
+        <div className="ticker">
+          {[0, 1].map((copy) => (
+            <ul key={copy} className="flex shrink-0 items-center">
+              {ribbon.map((word, i) => (
+                <li key={`${word}-${i}`} className="meta flex items-center gap-6 pr-6 whitespace-nowrap text-gray-200">
+                  {word}
+                  <span className="size-1.5 bg-scarlet" />
+                </li>
+              ))}
+            </ul>
           ))}
-          finale={
-            <div className="mx-auto max-w-[60rem] text-center">
-              <p className="metal wide text-[clamp(2.25rem,6vw,5.5rem)] leading-[0.98]">
-                Find your people. <span className="block">We’ll save you a seat.</span>
-              </p>
-              <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <Action href="/cohorts#interest">Fill out the interest form</Action>
-                <Action href="/find-your-cohort" variant="outline">
-                  Find your cohort
-                </Action>
-              </div>
-            </div>
-          }
-        />
+        </div>
       </div>
 
-      <section id="photos" aria-labelledby="photos-title">
-        <PhotoFlight titleId="photos-title" title="More than a club. A community." />
+      {/* The club */}
+      <section id="about" className="band">
+        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <Eyebrow className="mb-5">The club</Eyebrow>
+            <h2 className="rise wide text-heading">
+              Where Ohio State <span className="text-scarlet">does blockchain.</span>
+            </h2>
+          </div>
+          <div className="rise grid content-start gap-6 text-lead text-gray-200 lg:col-span-7">
+            <p>
+              {site.name} is Ohio State’s student club for blockchain and crypto. We bring in speakers, teach the
+              fundamentals, and put members to work on real projects in four cohorts.
+            </p>
+            <p className="text-gray-400">
+              Start in the general body, which is open to every student. Go deeper in a cohort when you’re ready.
+            </p>
+            <div>
+              <TextLink href="/about">More about the club</TextLink>
+            </div>
+          </div>
+        </div>
       </section>
 
+      {/* Cohorts: four blocks, each one a way in. */}
+      <section id="cohorts" className={flow}>
+        <div className="shell">
+          <SectionHeading
+            eyebrow="Cohorts"
+            title={
+              <>
+                One club. <span className="text-scarlet">Four cohorts.</span>
+              </>
+            }
+            intro="Small teams that build, invest, research, and grow the club, all semester long."
+            action={<TextLink href="/cohorts">Compare cohorts</TextLink>}
+          />
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {tracks.map((track, i) => (
+              <li key={track.slug} className="rise" style={delay(i * 60)}>
+                <Link
+                  href={`/cohorts/${track.slug}`}
+                  className="cohort group flex h-full flex-col border border-white/10 bg-coal transition-colors hover:border-scarlet focus-visible:border-scarlet"
+                >
+                  <div
+                    className={`relative isolate aspect-[16/9] overflow-hidden border-b border-white/10 sm:aspect-square ${cohortGrounds[track.slug]}`}
+                  >
+                    <div aria-hidden="true" className="grid-ground absolute inset-0 -z-10 opacity-70" />
+                    <CohortGlyph slug={track.slug} className="absolute inset-[12%] size-[76%]" />
+                    <span className="meta absolute top-0 left-0 bg-ink px-2.5 py-1.5 text-gray-200">
+                      {trackNumber(i)}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="display text-2xl">{track.name}</h3>
+                    <p className="mt-2 text-sm text-gray-400">{track.focus}</p>
+                    <span className="meta mt-auto flex items-center gap-2 pt-6 text-scarlet-light">
+                      Explore {track.name}
+                      <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
+                        →
+                      </span>
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* General body and events */}
+      <section id="general-body" className={flow}>
+        <div className="shell grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
+          <div className="lg:col-span-7">
+            <Eyebrow className="mb-5">Open to everyone</Eyebrow>
+            <h2 className="rise wide text-heading">The general body.</h2>
+            <p className="rise mt-6 max-w-[44ch] text-lead text-gray-400">
+              No application and no experience needed. Speakers, education panels, socials, and conference trips,
+              open to every Ohio State student.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
+            {groupme.url ? (
+              <Action href={groupme.url}>Join the GroupMe</Action>
+            ) : (
+              <Action href="/general-body">Join the general body</Action>
+            )}
+            <Action href="/events" variant="outline">
+              All events
+            </Action>
+          </div>
+        </div>
+        <div className="rise shell mt-12">
+          {upcoming.length > 0 ? <EventList events={upcoming.slice(0, 3)} /> : <EventKinds />}
+        </div>
+        <div className="shell mt-14 grid gap-4 md:grid-cols-3">
+          <ClubPhoto id="conferenceGroup" sizes="(min-width: 48rem) 33vw, 100vw" className="rise aspect-[4/3]" drift />
+          <ClubPhoto id="rooftop" sizes="(min-width: 48rem) 33vw, 100vw" className="rise aspect-[4/3]" drift />
+          <ClubPhoto id="rareEvo" sizes="(min-width: 48rem) 33vw, 100vw" className="rise aspect-[4/3]" drift />
+        </div>
+      </section>
+
+      {/* Partners */}
       {sponsors.length > 0 && (
-        <section id="sponsors" className="band bg-white text-black">
+        <section id="sponsors" className={flow}>
           <div className="shell">
-            <div className="mb-12 flex flex-wrap items-end justify-between gap-8 lg:mb-16">
-              <h2 className="rise wide max-w-[16ch] text-heading">Supported by great partners.</h2>
-              <TextLink href="/sponsors">Sponsors &amp; partners</TextLink>
-            </div>
+            <SectionHeading
+              eyebrow="Partners"
+              title="Backed by our partners."
+              action={<TextLink href="/sponsors">Partner with us</TextLink>}
+            />
             <SponsorGrid sponsors={sponsors} />
           </div>
         </section>
       )}
 
-      <section id="events" className="band bg-mist text-black">
-        <div className="shell">
-          <div className="mb-14 grid gap-6 lg:mb-20 lg:grid-cols-12 lg:items-end">
-            <h2 className="rise wide text-heading lg:col-span-7">Come hang out with us.</h2>
-            <div className="flex flex-wrap gap-x-8 gap-y-3 lg:col-span-5">
-              {upcoming.length === 0 && (
-                <p className="mb-1 max-w-[46ch] text-lead">
-                  New events go up here and in the GroupMe first. Here’s what we usually get up to.
-                </p>
-              )}
-              <TextLink href="/events">All events</TextLink>
-              <TextLink href="/general-body/events">Event photos</TextLink>
-            </div>
+      {/* Common questions */}
+      <section id="faq" className={flow}>
+        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <Eyebrow className="mb-5">FAQ</Eyebrow>
+            <h2 className="rise wide text-heading">Common questions.</h2>
           </div>
-          {upcoming.length > 0 ? <EventList events={upcoming.slice(0, 3)} /> : <EventKinds />}
+          <div className="border-t border-white/10 lg:col-span-8">
+            {faqs.map(({ q, a }) => (
+              <details key={q} className="group border-b border-white/10">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                  {q}
+                  <span
+                    aria-hidden="true"
+                    className="grid size-8 shrink-0 place-items-center border border-white/15 text-scarlet-light transition-transform group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="max-w-[60ch] pb-6 text-gray-400">{a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 
-      {leaders.length > 0 && (
-        <section id="team" className="band">
-          <div className="shell">
-            <div className="mb-12 flex flex-wrap items-end justify-between gap-8 lg:mb-16">
-              <h2 className="rise wide text-heading">Say hi to the team.</h2>
-              <TextLink href="/team">Meet everyone</TextLink>
+      {/* Closing: two ways in. */}
+      <section className="relative isolate overflow-hidden border-t border-white/10">
+        <div aria-hidden="true" className="grid-ground absolute inset-0 -z-10" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[radial-gradient(70rem_30rem_at_50%_115%,rgb(187_0_0/0.45),transparent_70%)]"
+        />
+        <div className="shell py-24 lg:py-32">
+          <h2 className="rise display mx-auto max-w-[18ch] text-center text-[clamp(2.25rem,5.5vw,4.5rem)] leading-[0.92]">
+            Two ways <span className="text-scarlet">in.</span>
+          </h2>
+          <div className="mt-14 grid gap-4 md:grid-cols-2">
+            <div className="rise flex flex-col border border-white/10 bg-ink/80 p-8 backdrop-blur-sm">
+              <Eyebrow>Students</Eyebrow>
+              <h3 className="display mt-4 text-3xl">Join as a member</h3>
+              <p className="mt-4 text-gray-400">
+                Come to a general body meeting, then join a cohort when you’re ready. Any major, any year.
+              </p>
+              <div className="mt-auto flex flex-wrap items-center gap-3 pt-8">
+                <Action href="/join">Join the Club</Action>
+                {groupme.url ? (
+                  <Action href={groupme.url} variant="outline">
+                    Open the GroupMe
+                  </Action>
+                ) : (
+                  <span className="meta">GroupMe link coming soon</span>
+                )}
+              </div>
             </div>
-            <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-              {leaders.map((p) => (
-                <TeamCard key={p.id} person={p} role={p.team?.role} />
-              ))}
-            </ul>
+            <div className="rise flex flex-col border border-white/10 bg-ink/80 p-8 backdrop-blur-sm">
+              <Eyebrow>Organizations</Eyebrow>
+              <h3 className="display mt-4 text-3xl">Become a partner</h3>
+              <p className="mt-4 text-gray-400">
+                Sponsor an event, send a speaker, recruit members, or build with a cohort.
+              </p>
+              <div className="mt-auto flex flex-wrap gap-3 pt-8">
+                <Action href="/sponsors">Partner with us</Action>
+                <Action href="/contact" variant="outline">
+                  Contact us
+                </Action>
+              </div>
+            </div>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
     </>
   );
 }
