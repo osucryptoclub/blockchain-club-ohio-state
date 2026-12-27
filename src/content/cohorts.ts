@@ -25,11 +25,29 @@ export type Cohort = {
 
 export const cohorts: Cohort[] = [
   {
+    // TODO(content): Research's description, activities, and published reports.
+    slug: "research",
+    name: "Research",
+    description: "Coming soon: what Research does, straight from the people who run it.",
+    focus: ["Protocol deep dives", "On-chain data", "Writing"],
+    activities: [],
+    work: { title: "Reports", comingSoon: "Published research will go here.", items: [] },
+  },
+  {
+    // TODO(content): Investment's description, activities, and past pitches.
+    slug: "investment",
+    name: "Investment",
+    description: "Coming soon: what Investment does, straight from the people who run it.",
+    focus: ["Market structure", "Token research", "Risk"],
+    activities: [],
+    work: { title: "Pitches", comingSoon: "Pitch decks and write-ups will go here.", items: [] },
+  },
+  {
     slug: "builders",
     name: "Builders",
     description:
-      "We meet up and build. Builders enter hackathons, work on independent projects, learn how to put things on-chain, and get very comfortable with Claude Code and other AI coding tools.",
-    focus: ["Hackathons", "On-chain", "Claude Code", "AI"],
+      "We meet up and build. Builders enter hackathons, work on independent projects, learn how to put things on-chain, and get very comfortable with AI coding tools and AI workflows.",
+    focus: ["Hackathons", "On-chain", "AI coding tools", "AI workflows"],
     activities: [
       {
         title: "Hackathons",
@@ -45,7 +63,7 @@ export const cohorts: Cohort[] = [
       },
       {
         title: "Building with AI",
-        text: "We use Claude Code and other AI coding tools, and keep up with what AI can do in general.",
+        text: "We use AI coding tools, build AI workflows, and keep up with what AI can do in general.",
       },
     ],
     work: {
@@ -59,24 +77,6 @@ export const cohorts: Cohort[] = [
         },
       ],
     },
-  },
-  {
-    // TODO(content): Investment's description, activities, and past pitches.
-    slug: "investment",
-    name: "Investment",
-    description: "Coming soon: what Investment does, straight from the people who run it.",
-    focus: ["Market structure", "Token research", "Risk"],
-    activities: [],
-    work: { title: "Pitches", comingSoon: "Pitch decks and write-ups will go here.", items: [] },
-  },
-  {
-    // TODO(content): Research's description, activities, and published reports.
-    slug: "research",
-    name: "Research",
-    description: "Coming soon: what Research does, straight from the people who run it.",
-    focus: ["Protocol deep dives", "On-chain data", "Writing"],
-    activities: [],
-    work: { title: "Reports", comingSoon: "Published research will go here.", items: [] },
   },
   {
     // TODO(content): Growth's description, activities, and events or campaigns.
