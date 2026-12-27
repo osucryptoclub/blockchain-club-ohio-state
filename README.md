@@ -11,11 +11,15 @@ Everything officers change lives in `src/content/`. Search the repo for `TODO(co
 | To change | Edit |
 | --- | --- |
 | Club name, tagline, email, social links, the "By the numbers" stats | `src/content/site.ts` |
-| Cohort names, descriptions, and home page highlights | `src/content/cohorts.ts` |
+| GroupMe link and sponsor form link | `src/content/site.ts` → `joinLinks` |
+| Cohort descriptions, activities, and projects | `src/content/cohorts.ts` |
+| Sponsors | `src/content/sponsors.ts` (logos in `public/sponsors/`) |
 | Our Team: names, roles, photos, LinkedIn | `src/content/people.ts` (photos in `public/team/`) |
 | Photos | `src/content/photos.ts` (files in `src/assets/photos/`) |
 
 - **Links set to `null`** are left off the site until the URL is added.
+- **GroupMe and sponsor form buttons** say "link coming soon" until their links are added.
+- **Cohort sections** left empty say "Coming soon".
 - **The email** adds a Contact button to the header once set.
 - **"By the numbers"** stays hidden until `stats` has confirmed values.
 - **Anyone without a photo** shows their initials as a placeholder.

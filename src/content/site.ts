@@ -37,7 +37,13 @@ export const socials: Social[] = [
   { id: "github", label: "GitHub", url: "https://github.com/osucryptoclub" },
 ];
 
-export const instagram = socials[0].url!;
+/** Where the Join and sponsor buttons go. A button with no link yet says so instead of going nowhere. */
+export const joinLinks = {
+  // TODO(content): the club's GroupMe invite link.
+  groupme: null as string | null,
+  // TODO(content): the form for companies that want to sponsor the club.
+  sponsorForm: null as string | null,
+};
 
 /** The main menu. `cohorts: true` adds a dropdown of every cohort. */
 export const navigation: { href: string; label: string; cohorts?: boolean }[] = [

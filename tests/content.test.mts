@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { cohorts } from "../src/content/cohorts.ts";
 import { people } from "../src/content/people.ts";
+import { sponsors } from "../src/content/sponsors.ts";
 
 const unique = (values: string[]) => new Set(values).size === values.length;
 
@@ -13,11 +14,14 @@ test("people have unique ids and every photo exists", () => {
   }
 });
 
-test("cohorts have unique slugs and a full home page entry", () => {
+test("cohorts have unique slugs and a description", () => {
   assert.ok(unique(cohorts.map((c) => c.slug)), "two cohorts share a slug");
   for (const c of cohorts) {
     assert.match(c.slug, /^[a-z-]+$/, `${c.name}: slug must be lowercase letters and dashes`);
     assert.ok(c.description.length > 0, `${c.name}: missing description`);
-    assert.equal(c.highlights.length, 3, `${c.name}: needs exactly three highlights`);
   }
+});
+
+test("every sponsor logo exists", () => {
+  for (const s of sponsors) assert.ok(existsSync(`public${s.logo}`), `${s.name}: no file at public${s.logo}`);
 });

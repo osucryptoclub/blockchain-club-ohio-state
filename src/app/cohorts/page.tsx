@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Arrow } from "@/components/icons";
-import { cohortNumber, cohorts } from "@/content/cohorts";
+import { cohorts } from "@/content/cohorts";
 
 export const metadata: Metadata = {
   title: "Cohorts",
@@ -14,7 +14,6 @@ export default function Cohorts() {
     <section className="gutter relative py-[clamp(3.5rem,2rem+7vw,7.5rem)]">
       <div aria-hidden="true" className="dot-grid" />
       <div className="shell relative">
-        <p className="eyebrow">Cohorts</p>
         <h1 className="mb-12 font-display text-h1 leading-[1.02] font-bold tracking-[-0.03em] uppercase lg:mb-16">
           Our cohorts
         </h1>
@@ -25,16 +24,20 @@ export default function Cohorts() {
                 href={`/cohorts/${c.slug}`}
                 className="group block h-full bg-black p-8 transition-colors hover:bg-surface lg:p-10"
               >
-                <p className="mb-4 font-mono text-micro tracking-[0.22em] text-accent uppercase">
-                  Cohort {cohortNumber(c.slug)}
-                </p>
                 <h2 className="heading mb-4 flex items-center gap-3">
                   {c.name}
                   <span className="text-muted transition-colors group-hover:text-accent">
                     <Arrow />
                   </span>
                 </h2>
-                <p className="max-w-[52ch] leading-[1.7] text-muted">{c.description}</p>
+                <p className="mb-6 max-w-[52ch] leading-[1.7] text-muted">{c.description}</p>
+                <p className="flex flex-wrap gap-2">
+                  {c.focus.map((f) => (
+                    <span key={f} className="tag">
+                      {f}
+                    </span>
+                  ))}
+                </p>
               </Link>
             </li>
           ))}

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { cohortNumber, cohorts, getCohort } from "@/content/cohorts";
-import { photos } from "@/content/photos";
+import { Arrow } from "@/components/icons";
+import { JoinButton } from "@/components/join-button";
+import { Shoe } from "@/components/shoe";
+import { cohorts, getCohort } from "@/content/cohorts";
+import { joinLinks } from "@/content/site";
 
 export const dynamicParams = false;
 
@@ -21,68 +23,117 @@ export async function generateMetadata({ params }: PageProps<"/cohorts/[slug]">)
   };
 }
 
+function ComingSoon({ text }: { text: string }) {
+  return (
+    <div className="border border-dashed border-line-strong px-6 py-10">
+      <p className="mb-2 font-display text-h4 font-semibold">Coming soon</p>
+      <p className="text-muted">{text}</p>
+    </div>
+  );
+}
+
 export default async function CohortPage({ params }: PageProps<"/cohorts/[slug]">) {
   const cohort = getCohort((await params).slug);
   if (!cohort) notFound();
-  const photo = photos[cohort.photo];
+  const others = cohorts.filter((c) => c.slug !== cohort.slug);
 
   return (
-    <section className="gutter relative py-[clamp(3.5rem,2rem+7vw,7.5rem)]">
-      <div aria-hidden="true" className="dot-grid" />
-      <div className="shell relative">
-        <Link
-          href="/cohorts"
-          className="mb-10 inline-flex items-center gap-2 font-mono text-micro tracking-[0.16em] text-muted uppercase transition-colors hover:text-accent"
-        >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M19 12H5M12 19l-7-7 7-7" />
-          </svg>
-          All cohorts
-        </Link>
-
-        <header className="mb-12 lg:mb-16">
-          <p className="eyebrow">Cohort {cohortNumber(cohort.slug)}</p>
-          <h1 className="mb-5 font-display text-h1 leading-[1.02] font-bold tracking-[-0.03em] uppercase">
-            {cohort.name}
-          </h1>
-          <p className="lead max-w-[60ch]">{cohort.description}</p>
-        </header>
-
-        <div className="grid items-center gap-8 border-t border-line pt-12 lg:grid-cols-2 lg:gap-16">
-          <div className="min-w-0">
-            <h2 className="mb-4 font-mono text-micro tracking-[0.22em] text-accent uppercase">What we do</h2>
-            <p className="mb-6 flex flex-wrap gap-2">
+    <>
+      <header className="relative border-b border-line pt-[clamp(3rem,2rem+5vw,6rem)]">
+        <div aria-hidden="true" className="dot-grid" />
+        <div className="gutter relative">
+          <div className="shell">
+            <h1 className="mb-6 font-display text-title leading-[0.95] font-bold tracking-[-0.03em] uppercase">
+              {cohort.name}
+            </h1>
+            <p className="lead mb-6 max-w-[60ch]">{cohort.description}</p>
+            <p className="mb-10 flex flex-wrap gap-2">
               {cohort.focus.map((f) => (
                 <span key={f} className="tag">
                   {f}
                 </span>
               ))}
             </p>
-            <ul className="space-y-3">
-              {cohort.highlights.map((h) => (
-                <li
-                  key={h}
-                  className="relative pl-5 text-muted before:absolute before:top-[0.65em] before:left-0 before:h-px before:w-2 before:bg-accent"
-                >
-                  {h}
+          </div>
+        </div>
+        <Shoe />
+      </header>
+
+      <section className="gutter py-[clamp(3.5rem,2rem+5vw,6rem)]">
+        <div className="shell">
+          <h2 className="heading mb-8">What we do</h2>
+          {cohort.activities.length > 0 ? (
+            <ul className="grid gap-x-16 md:grid-cols-2">
+              {cohort.activities.map((a) => (
+                <li key={a.title} className="border-t border-line py-7">
+                  <h3 className="mb-2 font-display text-h4 font-semibold">{a.title}</h3>
+                  <p className="max-w-[52ch] text-muted">{a.text}</p>
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="relative order-first aspect-[16/10] overflow-hidden border border-line bg-surface lg:order-last">
-            <Image
-              src={photo.src}
-              alt={photo.alt}
-              fill
-              priority
-              placeholder="blur"
-              sizes="(min-width: 64rem) 50vw, 100vw"
-              className="object-cover"
-              style={{ objectPosition: photo.focus }}
-            />
-          </div>
+          ) : (
+            <ComingSoon text={`How ${cohort.name} runs and what members work on will go here.`} />
+          )}
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section className="section">
+        <div className="shell">
+          <h2 className="heading mb-8">{cohort.work.title}</h2>
+          {cohort.work.items.length > 0 ? (
+            <ul className="grid gap-6 md:grid-cols-2">
+              {cohort.work.items.map((item) => (
+                <li key={item.title} className="flex flex-col items-start border border-line bg-surface p-7">
+                  <h3 className="mb-2 font-display text-h4 font-semibold">{item.title}</h3>
+                  <p className="text-muted">{item.text}</p>
+                  {item.url && (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${item.title}`}
+                      className="mt-5 inline-flex items-center gap-2 font-semibold text-accent hover:underline"
+                    >
+                      View project
+                      <Arrow />
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <ComingSoon text={cohort.work.comingSoon} />
+          )}
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="shell grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h2 className="heading mb-4">Want in?</h2>
+            <p className="lead mb-8 max-w-[44ch]">
+              Join the GroupMe and say you’re interested in {cohort.name}. No experience needed.
+            </p>
+            <JoinButton href={joinLinks.groupme}>Join the GroupMe</JoinButton>
+          </div>
+          <nav aria-label="Other cohorts">
+            <h2 className="mb-4 font-display text-h4 font-semibold">Other cohorts</h2>
+            <ul className="border-b border-line">
+              {others.map((c) => (
+                <li key={c.slug} className="border-t border-line">
+                  <Link
+                    href={`/cohorts/${c.slug}`}
+                    className="flex items-center justify-between py-4 transition-colors hover:text-accent"
+                  >
+                    {c.name}
+                    <Arrow />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </section>
+    </>
   );
 }

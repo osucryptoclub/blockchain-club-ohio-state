@@ -92,6 +92,13 @@ export function SiteHeader() {
           })}
         </ul>
 
+        <Link
+          href="/#get-involved"
+          className="btn btn-solid px-5 py-3"
+        >
+          Join
+        </Link>
+
         {site.email && (
           <a
             href={`mailto:${site.email}`}
