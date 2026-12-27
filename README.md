@@ -13,6 +13,7 @@ Everything officers change lives in `src/content/`. Search the repo for `TODO(co
 | Club name, tagline, email, social links, the "By the numbers" stats | `src/content/site.ts` |
 | GroupMe link and sponsor form link | `src/content/site.ts` → `joinLinks` |
 | Cohort descriptions, activities, and projects | `src/content/cohorts.ts` |
+| Curriculum topics and link | `src/content/curriculum.ts` |
 | Sponsors | `src/content/sponsors.ts` (logos in `public/sponsors/`) |
 | Our Team: names, roles, photos, LinkedIn | `src/content/people.ts` (photos in `public/team/`) |
 | Photos | `src/content/photos.ts` (files in `src/assets/photos/`) |

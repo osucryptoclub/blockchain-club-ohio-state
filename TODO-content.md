@@ -8,4 +8,4 @@ Search the repo for `TODO(content)` to find each spot.
 - [ ] **X and Discord links**, if the club uses them: `src/content/site.ts` → `socials`.
 - [ ] **By the numbers**: four confirmed stats in `src/content/site.ts` → `stats`. The home page section stays hidden until they're in.
 - [ ] **Team photos and LinkedIn links** for Aidan Kelly, Joey Hudak, Ryan Hall, Keaton (and his last name), Eli Rosen, and Noah George: `src/content/people.ts`, photos in `public/team/` (square, 600px or larger).
-- [ ] **Curriculum**: currently "Coming Soon".
+- [ ] **Curriculum link**: `src/content/curriculum.ts` → `url`. The button says "Coming soon" until it's set.
