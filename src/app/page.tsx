@@ -34,7 +34,7 @@ function Hero() {
         <div className="relative">
           <p className="rise eyebrow">The Ohio State University</p>
           <h1
-            className="rise mb-5 font-display text-display leading-[0.92] font-bold tracking-[-0.03em] uppercase"
+            className="rise mb-5 font-display text-display lg:text-[min(6.2vw,5.5rem)] leading-[0.92] font-bold tracking-[-0.03em] uppercase"
             style={delay(60)}
           >
             Blockchain
