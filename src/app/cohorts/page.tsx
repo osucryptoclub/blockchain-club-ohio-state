@@ -5,7 +5,7 @@ import { cohorts } from "@/content/cohorts";
 
 export const metadata: Metadata = {
   title: "Cohorts",
-  description: "The club's four cohorts: Builders, Investment, Research, and Growth.",
+  description: "The club's four cohorts: Research, Investment, Builders, and Growth.",
   alternates: { canonical: "/cohorts" },
 };
 
