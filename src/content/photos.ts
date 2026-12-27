@@ -45,5 +45,3 @@ export const photos = {
     focus: "50% 45%",
   },
 } satisfies Record<string, Photo>;
-
-export type PhotoId = keyof typeof photos;

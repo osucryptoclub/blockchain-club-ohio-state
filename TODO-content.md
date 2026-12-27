@@ -2,6 +2,8 @@
 
 Search the repo for `TODO(content)` to find each spot.
 
+- [ ] **Investment, Research, and Growth**: each cohort's description, activities, and work, in `src/content/cohorts.ts`.
+- [ ] **Hackathons**: add each one the Builders entered to their `work` list in `src/content/cohorts.ts`.
 - [ ] **Club email**: `src/content/site.ts` → `email`. Adds a Contact button to the header.
 - [ ] **X and Discord links**, if the club uses them: `src/content/site.ts` → `socials`.
 - [ ] **By the numbers**: four confirmed stats in `src/content/site.ts` → `stats`. The home page section stays hidden until they're in.

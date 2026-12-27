@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Seal } from "@/components/logo";
 import { cohorts } from "@/content/cohorts";
-import { navigation, site } from "@/content/site";
+import { joinLinks, navigation, site } from "@/content/site";
 
 const isActive = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
@@ -91,6 +91,10 @@ export function SiteHeader() {
             );
           })}
         </ul>
+
+        <a href={joinLinks.groupme} target="_blank" rel="noopener noreferrer" className="btn btn-solid px-5 py-3">
+          Join
+        </a>
 
         {site.email && (
           <a
