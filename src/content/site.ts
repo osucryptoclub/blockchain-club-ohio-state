@@ -37,12 +37,10 @@ export const socials: Social[] = [
   { id: "github", label: "GitHub", url: "https://github.com/osucryptoclub" },
 ];
 
-/** Where the Join and sponsor buttons go. A button with no link yet says so instead of going nowhere. */
+/** Where the Join and sponsor buttons go. */
 export const joinLinks = {
-  // TODO(content): the club's GroupMe invite link.
-  groupme: null as string | null,
-  // TODO(content): the form for companies that want to sponsor the club.
-  sponsorForm: null as string | null,
+  groupme: "https://groupme.com/join_group/110747408/ro50Itly",
+  sponsorForm: "https://forms.gle/8vBPhAdTgLhSxHxn7",
 };
 
 /** The main menu. `cohorts: true` adds a dropdown of every cohort. */

@@ -44,13 +44,7 @@ function Hero() {
             {site.tagline}
           </p>
           <div className="rise flex flex-wrap gap-3" style={delay(180)}>
-            {joinLinks.groupme ? (
-              <JoinButton href={joinLinks.groupme}>Join the GroupMe</JoinButton>
-            ) : (
-              <a href="#get-involved" className="btn btn-solid">
-                Join the club
-              </a>
-            )}
+            <JoinButton href={joinLinks.groupme}>Join the GroupMe</JoinButton>
             <Link href="/cohorts" className="btn btn-outline">
               Explore Cohorts
             </Link>
@@ -217,7 +211,7 @@ function Cohorts() {
 
 function GetInvolved() {
   return (
-    <section id="get-involved" className="section">
+    <section className="section">
       <div aria-hidden="true" className="dot-grid" />
       <div className="shell relative">
         <h2 className="mb-10 text-center font-display text-h1 leading-[1.02] font-bold tracking-[-0.03em] uppercase">

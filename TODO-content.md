@@ -2,7 +2,6 @@
 
 Search the repo for `TODO(content)` to find each spot.
 
-- [ ] **GroupMe invite link** and **sponsor form link**: `src/content/site.ts` → `joinLinks`.
 - [ ] **Investment, Research, and Growth**: each cohort's description, activities, and work, in `src/content/cohorts.ts`.
 - [ ] **Hackathons**: add each one the Builders entered to their `work` list in `src/content/cohorts.ts`.
 - [ ] **Club email**: `src/content/site.ts` → `email`. Adds a Contact button to the header.

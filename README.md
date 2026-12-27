@@ -18,7 +18,6 @@ Everything officers change lives in `src/content/`. Search the repo for `TODO(co
 | Photos | `src/content/photos.ts` (files in `src/assets/photos/`) |
 
 - **Links set to `null`** are left off the site until the URL is added.
-- **GroupMe and sponsor form buttons** say "link coming soon" until their links are added.
 - **Cohort sections** left empty say "Coming soon".
 - **The email** adds a Contact button to the header once set.
 - **"By the numbers"** stays hidden until `stats` has confirmed values.
